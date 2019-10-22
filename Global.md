@@ -4,23 +4,6 @@ The lua state has access to every standard 5.1 library, including [LuaJIT's ffi 
 
 # Global Functions
 
-## 🌎 listDirectory
-- **listDirectory**(string path), returns table
-
-Used to easily list contents of a directory in the file system.
-```lua
-listDirectory('data')
-{
-  {
-    isDirectory = false,
-    name = "asphalt2.png",
-    stem = "asphalt2",
-    extension = ".png"
-  }
-  ...
-}
-```
-
 ## 🌎 flagStateForReset
 Calling this will completely recreate the Lua state at the start of the next logic tick, and call lua/main.lua again.
 
@@ -193,3 +176,20 @@ Adds cars to the traffic simulation.
 Extension of the already existing `os` table.
 ## os.setClipboard
 - **os.setClipboard**(string content)
+
+## os.listDirectory
+- **os.listDirectory**(string path), returns table
+
+Used to easily list contents of a directory in the file system.
+```lua
+listDirectory('data')
+{
+  {
+    isDirectory = false,
+    name = "asphalt2.png",
+    stem = "asphalt2",
+    extension = ".png"
+  }
+  ...
+}
+```
