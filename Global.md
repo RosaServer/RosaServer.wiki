@@ -1,0 +1,127 @@
+The lua state has access to every standard 5.1 library, including [LuaJIT's ffi and jit](http://luajit.org/extensions.html).
+
+`server` gives access to the one instance of the **Server** type.
+
+# Global Functions
+
+## listDirectory
+- **listDirectory**(string path), returns table
+
+Used to easily list contents of a directory in the file system.
+```lua
+listDirectory('data')
+{
+  {
+    isDirectory = false,
+    name = "asphalt2.png",
+    stem = "asphalt2",
+    extension = ".png"
+  }
+  ...
+}
+```
+
+## flagStateForReset
+Calling this will completely recreate the Lua state at the start of the next logic tick, and call lua/main.lua again.
+
+## Vector
+- **Vector**(), returns new **Vector**
+- **Vector**(float x, float y, float z), returns new **Vector**
+
+## RotMatrix
+- **RotMatrix**(float x1, float y1, float z1, float x2, float y2, float z2, float x3, float y3, float z3), returns new **RotMatrix**
+
+# http
+## http.post
+- **http.post**(string host, int port, string path, table headers, string body, string contentType)
+
+Sends an HTTP POST request asynchronously.
+
+# event
+## event.sound
+- **event.sound**(int soundType, **Vector** pos, float volume, float pitch)
+- **event.sound**(int soundType, **Vector** pos)
+## event.explosion
+- **event.explosion**(**Vector** pos)
+## event.bulletHit
+- **event.bulletHit**(int hitType, **Vector** pos, **Vector** normal)
+
+hitType:
+- 0 = bullet hole
+- 1 = body hit
+- 2 = car hit
+- 3 = blood drip
+
+# physics
+## physics.lineIntersectLevel
+- **physics.lineIntersectLevel**(**Vector** posA, **Vector** posB), returns table
+
+Used to cast a ray in the level and find where it hits.
+
+table:
+- table.hit (bool): Whether the line hit anything. If false, everything below will be nil.
+- table.pos (**Vector**): The position where the ray hit.
+- table.normal (**Vector**): The normal where the ray hit.
+- table.fraction (float): How far down the line the intersection is (0-1).
+
+## physics.lineIntersectHuman
+- **physics.lineIntersectHuman**(**Human** human, **Vector** posA, **Vector** posB), returns table
+
+Casts a ray on a single human.
+
+table:
+- Same as lineIntersectLevel
+- table.bone (int): The bone on the human the line intersects.
+
+## physics.lineIntersectVehicle
+- **physics.lineIntersectVehicle**(**Vehicle** vehicle, **Vector** posA, **Vector** posB), returns table
+
+Casts a ray on a single vehicle.
+
+## physics.garbageCollectBullets
+Removes all bullets that have no time remaining.
+
+# chat
+## chat.announce
+- **chat.announce**(string message)
+
+Says something in the chat box, max length of 63.
+
+## chat.tellAdmins
+- **chat.tellAdmins**(string message)
+
+Says something that only admins can see. More specifically, all players whose connection has `adminVisible` set to true.
+
+## chat.addRaw
+- **chat.addRaw**(int speakerType, string message, int speakerID, int volumeLevel)
+
+# accounts
+## accounts.getAll
+- Returns table
+
+Used to get an array of all accounts on the server.
+
+## accounts.getByPhone
+- **accounts.getByPhone**(int phoneID), returns **Account** or nil
+
+Used to find the account with a specific phoneID, if any.
+
+# players
+## players.getAll
+- Returns table
+
+Used to get an array of all players, including the bots.
+
+## players.getByPhone
+- **players.getByPhone**(int phoneID), returns **Player** or nil
+
+## players.getNonBots
+- Returns table
+
+## players.getByIndex
+- **players.getByIndex**(int index), returns **Player** or nil
+
+## players.createBot
+- **players.createBot**(), returns **Player** or nil
+
+Used to create an AI player, can fail if the player limit is somehow reached.
