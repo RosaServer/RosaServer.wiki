@@ -4,7 +4,7 @@ The lua state has access to every standard 5.1 library, including [LuaJIT's ffi 
 
 # Global Functions
 
-## listDirectory
+## 🌎 listDirectory
 - **listDirectory**(string path), returns table
 
 Used to easily list contents of a directory in the file system.
@@ -21,23 +21,23 @@ listDirectory('data')
 }
 ```
 
-## flagStateForReset
+## 🌎 flagStateForReset
 Calling this will completely recreate the Lua state at the start of the next logic tick, and call lua/main.lua again.
 
-## Vector
+## 🌎 Vector
 - **Vector**(), returns new **Vector**
 - **Vector**(float x, float y, float z), returns new **Vector**
 
-## RotMatrix
+## 🌎 RotMatrix
 - **RotMatrix**(float x1, float y1, float z1, float x2, float y2, float z2, float x3, float y3, float z3), returns new **RotMatrix**
 
-# http
+# 🌎 http
 ## http.post
 - **http.post**(string host, int port, string path, table headers, string body, string contentType)
 
 Sends an HTTP POST request asynchronously.
 
-# event
+# 🌎 event
 ## event.sound
 - **event.sound**(int soundType, **Vector** pos, float volume, float pitch)
 - **event.sound**(int soundType, **Vector** pos)
@@ -52,7 +52,7 @@ hitType:
 - 2 = car hit
 - 3 = blood drip
 
-# physics
+# 🌎 physics
 ## physics.lineIntersectLevel
 - **physics.lineIntersectLevel**(**Vector** posA, **Vector** posB), returns table
 
@@ -81,7 +81,7 @@ Casts a ray on a single vehicle.
 ## physics.garbageCollectBullets
 Removes all bullets that have no time remaining.
 
-# chat
+# 🌎 chat
 ## chat.announce
 - **chat.announce**(string message)
 
@@ -95,7 +95,7 @@ Says something that only admins can see. More specifically, all players whose co
 ## chat.addRaw
 - **chat.addRaw**(int speakerType, string message, int speakerID, int volumeLevel)
 
-# accounts
+# 🌎 accounts
 ## accounts.getAll
 - Returns table
 
@@ -106,7 +106,7 @@ Used to get an array of all accounts on the server.
 
 Used to find the account with a specific phoneID, if any.
 
-# players
+# 🌎 players
 ## players.getAll
 - Returns table
 
