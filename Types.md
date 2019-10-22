@@ -1,0 +1,219 @@
+**Note:**
+- 🔒 = read-only value, trying to set this will throw an error.
+- Type? = this value can be nil.
+- Methods must always have themselves passed as the first argument, i.e. `server:reset()` and not `server.reset()`
+
+# Server
+Represents the server; only one instance in the global variable `server`.
+## Members
+Name | Type | Details
+--- | --- | ---
+`TPS` | int | 🔒 How many ticks are in 1 second according to in-game timers (60).
+`port` | int | 🔒
+`name` | string | Name shown on the server list, max length of 31.
+`password` | string | Empty string for no password, otherwise people will need to type this to join.
+`type` | int | Gamemode number.
+`level` | string | Name of the loaded map.
+`isLevelLoaded` | bool |
+`state` | int | Game state enum.
+`time` | int | Time remaining in ticks (see TPS).
+`sunTime` | int | Time of day in ticks, where noon is 2592000 (h\*m\*s\*TPS).
+`version` | string | 🔒 Game build, ex. "36a"
+`consoleTitle` | string | Text displayed on the title bar of the server window.
+## Methods
+Returns | Name | Arguments | Details
+--- | --- | --- | ---
+| | `reset` | | Resets the game with reason `RESET_REASON_LUACALL`.
+
+# Connection
+Represents an active client network connection.
+## Members
+Name | Type | Details
+--- | --- | ---
+`port` | int | 
+`timeoutTime` | int | How many ticks the connection hasn't responded, will be deleted after 30 seconds.
+`address` | string | 🔒 IPv4 address ("x.x.x.x")
+`adminVisible` | bool | Whether this connection is sent admin only events (admin messages).
+
+# Account
+Represents a persistent player account stored on the server.
+## Members
+Name | Type | Details
+--- | --- | ---
+`subRosaID` | int | Unique account index given by the master server, shouldn't be used.
+`phoneNumber` | int | Unique public ID tied to the account, ex. 2560001
+`money` | int | 
+`banTime` | int | Remaining ban time in minutes.
+`name` | string | 🔒 Last known player name.
+`steamID` | string | 🔒 SteamID64
+
+# Vector
+Represents a 3D point in the level.
+## Members
+Name | Type | Details
+--- | --- | ---
+`x` | float |
+`y` | float |
+`z` | float |
+## Methods
+Returns | Name | Arguments | Details
+--- | --- | --- | ---
+| | `add` | **Vector** other | Adds other to self.
+| | `mult` | float scalar | Multiplies self by scalar.
+| | `set` | **Vector** other | Replaces values with those in other.
+| Vector | `clone` | | Creates a copy of self.
+| float | `dist` | **Vector** other | Distance between self and other.
+| float | `distSquare` | **Vector** other | Distance between self and other, squared. Much faster as it doesn't square-root the value.
+
+# RotMatrix
+Represents the rotation of an object as a 3x3 matrix.
+## Members
+Name | Type | Details
+--- | --- | ---
+`x1` | float |
+`y1` | float |
+`z1` | float |
+`x2` | float |
+`y2` | float |
+`z2` | float |
+`x3` | float |
+`y3` | float |
+`z3` | float |
+## Methods
+Returns | Name | Arguments | Details
+--- | --- | --- | ---
+| | `set` | **RotMatrix** other | Replaces values with those in other.
+| **RotMatrix** | `clone` | | Creates a copy of self.
+
+# Player
+Represents a connected player, NOT their physical body if any.
+## Members
+Name | Type | Details
+--- | --- | ---
+`subRosaID` | int | *See Account.subRosaID*
+`phoneNumber` | int | *See Account.phoneNumber*
+`accountID` | int | TODO: make this account
+`money` | int |
+`team` | int |
+`teamSwitchTimer` | int | Ticks remaining until they can switch teams again.
+`stocks` | int | The amount of shares they own in their company.
+`menuTab` | int | What tab in the menu they're currently in.
+`gender` | int | 0 = female, 1 = male.
+`skinColor` | int | Starts at 0.
+`hairColor` | int
+`hair` | int
+`eyeColor` | int
+`head` | int
+`shirtColor` | int
+`suitColor` | int
+`tieColor` | int | 0 = no tie, 1 = the first color.
+`necklace` | int
+`index` | int | 🔒 The index of the array in memory this is (0-255).
+`isActive` | bool | Whether or not this exists, only change if you know what you're doing.
+`name` | string | Nickname of this player.
+`isAdmin` | bool |
+`isReady` | bool |
+`isBot` | bool |
+`human` | **Human**? | The human they currently control.
+`connection` | **Connection**? | Their network connection.
+## Methods
+Returns | Name | Arguments | Details
+--- | --- | --- | ---
+| | `update` | | Fires a network event containing basic info.
+| | `updateFinance` | | Fires a network event containing financial info.
+| | `remove` | | Safely removes self and fires a network event.
+
+# Human
+Represents a human, including dead bodies.
+## Members
+Name | Type | Details
+--- | --- | ---
+`vehicleSeat` | int | Seat index of the vehicle they're in.
+`despawnTime` | int | Ticks remaining until removal if dead.
+`damage` | int | Level of screen blackness, 0-60.
+`viewYaw` | float | Radians.
+`viewPitch` | float | Radians.
+`strafeInput` | float | Left to right movement input, -1 to 1.
+`walkInput` | float | Backward to forward movement input, -1 to 1.
+`inputFlags` | int | Bitflag of current buttons being pressed.
+`lastInputFlags` | int | Input flags from the last tick.
+`health` | int | Dynamic health, 0-100.
+`bloodLevel` | int | How much blood they have, 0-100. <50 and they will collapse.
+`chestHP` | int | Dynamic chest health, 0-100.
+`headHP` | int |
+`leftArmHP` | int |
+`rightArmHP` | int |
+`leftLegHP` | int |
+`rightLegHP` | int |
+`gender` | int | *See Player.gender*
+`head` | int | *See Player.head*
+`skinColor` | int |
+`hairColor` | int |
+`hair` | int |
+`eyeColor` | int |
+`index` | int | 🔒 The index of the array in memory this is (0-255).
+`isActive` | bool | Whether or not this exists, only change if you know what you're doing.
+`isAlive` | bool |
+`isImmortal` | bool | Whether they are immune to bullet and physics damage.
+`isOnGround` | bool | 🔒
+`isStanding` | bool | 🔒
+`isBleeding` | bool |
+`player` | **Player**? | 🔒 The player controlling this human.
+`vehicle` | **Vehicle**? | The vehicle they're inside.
+## Methods
+Returns | Name | Arguments | Details
+--- | --- | --- | ---
+| | `update` | | Fires a network event containing basic info.
+| | `remove` | | Safely removes self and fires a network event.
+| **Vector** | `getPos` | | Returns where they are.
+| | `setPos` | **Vector** pos | Safely teleports to this location.
+| | `speak` | string message, int volumeLevel | Makes them say something. 0 = whisper, 1 = normal, 2 = yell.
+| | `arm` | int weaponType, int magazineCount | Arms them with a gun and mags.
+| **Bone** | `getBone` | int index | Gets their bone at index 0-15.
+| **RigidBody** | `getRigidBody` | int index | Gets their rigid body at index 0-15.
+| | `setVelocity` | **Vector** velocity |
+| | `addVelocity` | **Vector** velocity |
+| bool | `mountItem` | **Item** childItem, int slot | Mounts an item to an inventory slot, returns whether it was successful.
+| | `applyDamage` | int bone, int damage | Applies a certain number of damage points to a specific bone.
+
+# ItemType
+Represents a kind of item that exists.
+## Members
+Name | Type | Details
+--- | --- | ---
+`price` | int | How much money is taken when bought. Not networked.
+`mass` | int | In kilograms, kind of.
+`fireRate` | int | How many ticks between two shots.
+`bulletType` | int |
+`bulletVelocity` | float |
+`bulletSpread` | float |
+`index` | int | 🔒 The index of the array in memory this is.
+`name` | string | Not networked.
+`isGun` | bool |
+
+# Item
+Represents an item in the world or someone's inventory.
+## Members
+Name | Type | Details
+--- | --- | ---
+`type` | int |
+`parentSlot` | int | The slot this item occupies if it has a parent.
+`pos` | **Vector** |
+`vel` | **Vector** | Velocity.
+`rot` | **RotMatrix** | Rotation.
+`bullets` | int | How many bullets are inside this item.
+`index` | int | 🔒 The index of the array in memory this is.
+`isActive` | bool | Whether or not this exists, only change if you know what you're doing.
+`hasPhysics` | bool | Whether this item is currently physically simulated.
+`physicsSettled` | bool | Whether this item is settled by gravity.
+`rigidBody` | **RigidBody** | The rigid body representing the item's physics.
+## Methods
+Returns | Name | Arguments | Details
+--- | --- | --- | ---
+| | `update` | | Fires a network event containing basic info.
+| | `remove` | | Safely removes self and fires a network event.
+| **Human**? | `getParentHuman` | Returns the human this item is a child of, if any.
+| **Item**? | `getParentItem` | Returns the item this item is a child of, if any.
+| bool | `mountItem` | **Item** childItem, int slot | Mounts another item onto this item, returns whether it was successful. Ex. a magazine to this gun.
+| | `speak` | string message, int volumeLevel | Makes this item say something, whether or not it is a phone. 0 = whisper, 1 = normal, 2 = yell.
+| | `explode` | | Explodes like a grenade, whether or not it is one. Does not alter the item.
