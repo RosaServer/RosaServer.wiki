@@ -97,7 +97,7 @@ Says something that only admins can see. More specifically, all players whose co
 
 # 🌎 accounts
 ## accounts.getAll
-- Returns table
+- Returns table of **Account** objects
 
 Used to get an array of all accounts on the server.
 
@@ -108,7 +108,7 @@ Used to find the account with a specific phoneID, if any.
 
 # 🌎 players
 ## players.getAll
-- Returns table
+- Returns table of **Player** objects
 
 Used to get an array of all players, including the bots.
 
@@ -119,9 +119,77 @@ Used to get an array of all players, including the bots.
 - Returns table
 
 ## players.getByIndex
-- **players.getByIndex**(int index), returns **Player** or nil
+- **players.getByIndex**(int index), returns **Player**
 
 ## players.createBot
 - **players.createBot**(), returns **Player** or nil
 
 Used to create an AI player, can fail if the player limit is somehow reached.
+
+# 🌎 humans
+## humans.getAll
+- Returns table of **Human** objects
+
+## humans.getByIndex
+- **humans.getByIndex**(int index), returns **Human**
+
+## humans.create
+- **humans.create**(**Vector** position, **RotMatrix** rotation, **Player** player), returns **Human** or nil
+
+Creates a human in a family friendly way, can fail if the human limit is somehow reached.
+
+# 🌎 itemTypes
+## itemTypes.getAll
+- Returns table of **ItemType** objects
+
+## itemTypes.getByIndex
+- **itemTypes.getByIndex**(int index), returns **ItemType**
+
+# 🌎 items
+## items.getAll
+- Returns table of **Item** objects
+
+## items.getCount
+- Returns int, how many items there are
+
+## items.getByIndex
+- **items.getByIndex**(int index), returns **Item**
+
+## items.create
+- **items.create**(int type, **Vector** position, **RotMatrix** rotation), returns **Item** or nil
+- **items.create**(int type, **Vector** position, **Vector** velocity, **RotMatrix** rotation), returns **Item** or nil
+
+# 🌎 vehicles
+## vehicles.getAll
+- Returns table of **Vehicle** objects
+
+## vehicles.getByIndex
+- **vehicles.getByIndex**(int index), returns **Vehicle**
+
+## vehicles.create
+- **vehicles.create**(int type, **Vector** position, **RotMatrix** rotation, int color), returns **Vehicle** or nil
+- **vehicles.create**(int type, **Vector** position, **Vector** velocity, **RotMatrix** rotation, int color), returns **Vehicle** or nil
+
+## vehicles.createTraffic
+- **vehicles.createTraffic**(int count)
+
+Adds cars to the traffic simulation.
+
+# 🌎 bullets
+## bullets.getAll
+- Returns table of **Bullet** objects
+
+# 🌎 rigidBodies
+## rigidBodies.getAll
+- Returns table of **RigidBody** objects
+
+## rigidBodies.getCount
+- Returns int, how many rigid bodies there are
+
+## rigidBodies.getByIndex
+- **rigidBodies.getByIndex**(int index), returns **RigidBody**
+
+# 🌎 os
+Extension of the already existing `os` table.
+## os.setClipboard
+- **os.setClipboard**(string content)
