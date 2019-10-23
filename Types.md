@@ -163,7 +163,6 @@ Name | Type | Details
 ## Methods
 Returns | Name | Arguments | Details
 --- | --- | --- | ---
-| | `update` | | Fires a network event containing basic info.
 | | `remove` | | Safely removes self and fires a network event.
 | **Vector** | `getPos` | | Returns where they are.
 | | `setPos` | **Vector** pos | Safely teleports to this location.
