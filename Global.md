@@ -82,7 +82,8 @@ Says something that only admins can see. More specifically, all players whose co
 ## accounts.getAll
 - Returns table of **Account** objects
 
-Used to get an array of all accounts on the server.
+## accounts.getCount
+- Returns int, how many accounts there are
 
 ## accounts.getByPhone
 - **accounts.getByPhone**(int phoneID), returns **Account** or nil
@@ -94,6 +95,9 @@ Used to find the account with a specific phoneID, if any.
 - Returns table of **Player** objects
 
 Used to get an array of all players, including the bots.
+
+## players.getCount
+- Returns int, how many players there are
 
 ## players.getByPhone
 - **players.getByPhone**(int phoneID), returns **Player** or nil
@@ -113,6 +117,9 @@ Used to create an AI player, can fail if the player limit is somehow reached.
 ## humans.getAll
 - Returns table of **Human** objects
 
+## humans.getCount
+- Returns int, how many humans there are
+
 ## humans[]
 - **humans**[int index], returns **Human**
 
@@ -124,6 +131,9 @@ Creates a human in a family friendly way, can fail if the human limit is somehow
 # 🌎 itemTypes
 ## itemTypes.getAll
 - Returns table of **ItemType** objects
+
+## itemTypes.getCount
+- Returns int, how many item types there are
 
 ## itemTypes[]
 - **itemTypes**[int index], returns **ItemType**
@@ -146,6 +156,9 @@ Creates a human in a family friendly way, can fail if the human limit is somehow
 ## vehicles.getAll
 - Returns table of **Vehicle** objects
 
+## vehicles.getCount
+- Returns int, how many vehicles there are
+
 ## vehicles[]
 - **vehicles**[int index], returns **Vehicle**
 
@@ -161,6 +174,9 @@ Adds cars to the traffic simulation.
 # 🌎 bullets
 ## bullets.getAll
 - Returns table of **Bullet** objects
+
+## bullets.getCount
+- Returns int, how many bullets there are
 
 # 🌎 rigidBodies
 ## rigidBodies.getAll
