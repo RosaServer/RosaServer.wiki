@@ -184,7 +184,7 @@ Represents a kind of item that exists.
 Name | Type | Details
 --- | --- | ---
 `price` | int | How much money is taken when bought. Not networked.
-`mass` | int | In kilograms, kind of.
+`mass` | float | In kilograms, kind of.
 `fireRate` | int | How many ticks between two shots.
 `bulletType` | int |
 `bulletVelocity` | float |
@@ -196,9 +196,11 @@ Name | Type | Details
 # Item
 Represents an item in the world or someone's inventory.
 ## Members
+- 💾 = To network changed value to clients, the `update` method needs to be called.
+
 Name | Type | Details
 --- | --- | ---
-`type` | int |
+`type` | int | 💾
 `parentSlot` | int | The slot this item occupies if it has a parent.
 `pos` | **Vector** |
 `vel` | **Vector** | Velocity.
@@ -219,3 +221,66 @@ Returns | Name | Arguments | Details
 | bool | `mountItem` | **Item** childItem, int slot | Mounts another item onto this item, returns whether it was successful. Ex. a magazine to this gun.
 | | `speak` | string message, int volumeLevel | Makes this item say something, whether or not it is a phone. 0 = whisper, 1 = normal, 2 = yell.
 | | `explode` | | Explodes like a grenade, whether or not it is one. Does not alter the item.
+
+# Vehicle
+Represents a car, train, or helicopter.
+## Members
+- 💾 = To network changed value to clients, the `update` method needs to be called.
+
+Name | Type | Details
+--- | --- | ---
+`type` | int | 💾
+`controllableState` | int | 0 = cannot be controlled, 1 = car, 2 = helicopter.
+`health` | int | 0-100
+`color` | int | 💾
+`pos` | **Vector** |
+`vel` | **Vector** | Velocity.
+`rot` | **RotMatrix** | Rotation.
+`gearX` | float | Left to right stick shift position, 0 to 2.
+`gearY` | float | Forward to back stick shift position, -1 to 1.
+`steerControl` | float | Left to right wheel position, -0.75 to 0.75.
+`gasControl` | float | Brakes to full gas, -1 to 1.
+`index` | int | 🔒 The index of the array in memory this is.
+`isActive` | bool | Whether or not this exists, only change if you know what you're doing.
+`lastDriver` | **Player**? | 🔒 The last person to drive the vehicle.
+`rigidBody` | **RigidBody** | The rigid body representing the vehicle's physics.
+## Methods
+Returns | Name | Arguments | Details
+--- | --- | --- | ---
+| | `updateType` | | Fires a network event containing basic info.
+| | `updateDestruction` | int kind, int partID, **Vector** position, **Vector** normal | Fires a network event to make a part appear to break. Kind 0 = destroyed window, 1 = tire, 2 = body. This is also used for train doors.
+| | `remove` | | Safely removes self and fires a network event.
+
+# Bullet
+Represents a bullet currently flying through the air.
+## Members
+Name | Type | Details
+--- | --- | ---
+`type` | int |
+`time` | int | How many ticks this bullet has left until it despawns.
+`lastPos` | **Vector** | Where the bullet was last tick.
+`pos` | **Vector** |
+`vel` | **Vector** | Velocity.
+`player` | **Bullet**? | Who shot this bullet.
+
+# Bone
+Represents a bone of a Human.
+## Members
+Name | Type | Details
+--- | --- | ---
+`pos` | **Vector** |
+`pos2` | **Vector** |
+
+# RigidBody
+Represents a rigid body currently in use by the physics engine.
+## Members
+Name | Type | Details
+--- | --- | ---
+`type` | int | 0 = bone, 1 = car body, 2 = wheel, 3 = item.
+`mass` | float | In kilograms, kind of.
+`pos` | **Vector** |
+`vel` | **Vector** | Velocity.
+`rot` | **RotMatrix** | Rotation.
+`index` | int | 🔒 The index of the array in memory this is.
+`isActive` | bool | Whether or not this exists, only change if you know what you're doing.
+`isSettled` | bool | Whether this rigid body is settled by gravity.
