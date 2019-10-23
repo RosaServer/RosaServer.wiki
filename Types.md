@@ -86,7 +86,7 @@ Returns | Name | Arguments | Details
 | **RotMatrix** | `clone` | | Creates a copy of self.
 
 # Player
-Represents a connected player, NOT their physical body if any.
+Represents a connected player, who may or may not be spawned in.
 ## Members
 - 💾 = To network changed value to clients, the `update` method needs to be called.
 
