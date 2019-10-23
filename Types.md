@@ -94,7 +94,6 @@ Name | Type | Details
 --- | --- | ---
 `subRosaID` | int | *See Account.subRosaID*
 `phoneNumber` | int | *See Account.phoneNumber*
-`accountID` | int | TODO: make this account
 `money` | int |
 `team` | int | 💾
 `teamSwitchTimer` | int | Ticks remaining until they can switch teams again.
@@ -118,7 +117,8 @@ Name | Type | Details
 `isReady` | bool |
 `isBot` | bool | 💾
 `human` | **Human**? | 💾 The human they currently control.
-`connection` | **Connection**? | Their network connection.
+`connection` | **Connection**? | 💾 Their network connection.
+`account` | **Account** | Their account.
 ## Methods
 Returns | Name | Arguments | Details
 --- | --- | --- | ---
@@ -202,6 +202,8 @@ Name | Type | Details
 --- | --- | ---
 `type` | int | 💾
 `parentSlot` | int | The slot this item occupies if it has a parent.
+`parentHuman` | **Human**? | The human this item is mounted to, if any.
+`parentItem` | **Item**? | The item this item is mounted to, if any.
 `pos` | **Vector** |
 `vel` | **Vector** | Velocity.
 `rot` | **RotMatrix** | Rotation.
@@ -216,8 +218,6 @@ Returns | Name | Arguments | Details
 --- | --- | --- | ---
 | | `update` | | Fires a network event containing basic info.
 | | `remove` | | Safely removes self and fires a network event.
-| **Human**? | `getParentHuman` | Returns the human this item is a child of, if any.
-| **Item**? | `getParentItem` | Returns the item this item is a child of, if any.
 | bool | `mountItem` | **Item** childItem, int slot | Mounts another item onto this item, returns whether it was successful. Ex. a magazine to this gun.
 | | `speak` | string message, int volumeLevel | Makes this item say something, whether or not it is a phone. 0 = whisper, 1 = normal, 2 = yell.
 | | `explode` | | Explodes like a grenade, whether or not it is one. Does not alter the item.
