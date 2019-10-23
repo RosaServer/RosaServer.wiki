@@ -117,7 +117,7 @@ Name | Type | Details
 `isReady` | bool |
 `isBot` | bool | 💾
 `human` | **Human**? | 💾 The human they currently control.
-`connection` | **Connection**? | 💾 Their network connection.
+`connection` | **Connection**? | 🔒 Their network connection.
 `account` | **Account** | Their account.
 ## Methods
 Returns | Name | Arguments | Details
