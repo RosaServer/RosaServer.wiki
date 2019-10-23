@@ -88,33 +88,36 @@ Returns | Name | Arguments | Details
 # Player
 Represents a connected player, NOT their physical body if any.
 ## Members
+- 💾 = To network changed value to clients, the `update` method needs to be called.
+
 Name | Type | Details
 --- | --- | ---
 `subRosaID` | int | *See Account.subRosaID*
 `phoneNumber` | int | *See Account.phoneNumber*
 `accountID` | int | TODO: make this account
 `money` | int |
-`team` | int |
+`team` | int | 💾
 `teamSwitchTimer` | int | Ticks remaining until they can switch teams again.
 `stocks` | int | The amount of shares they own in their company.
 `menuTab` | int | What tab in the menu they're currently in.
-`gender` | int | 0 = female, 1 = male.
-`skinColor` | int | Starts at 0.
-`hairColor` | int
-`hair` | int
-`eyeColor` | int
+`gender` | int | 💾 0 = female, 1 = male.
+`skinColor` | int | 💾 Starts at 0.
+`hairColor` | int | 💾
+`hair` | int | 💾
+`eyeColor` | int | 💾
+`model` | int | 💾 0 = casual, 1 = suit.
 `head` | int
 `shirtColor` | int
-`suitColor` | int
-`tieColor` | int | 0 = no tie, 1 = the first color.
+`suitColor` | int | 💾
+`tieColor` | int | 💾 0 = no tie, 1 = the first color.
 `necklace` | int
 `index` | int | 🔒 The index of the array in memory this is (0-255).
-`isActive` | bool | Whether or not this exists, only change if you know what you're doing.
-`name` | string | Nickname of this player.
+`isActive` | bool | 💾 Whether or not this exists, only change if you know what you're doing.
+`name` | string | 💾 Nickname of this player.
 `isAdmin` | bool |
 `isReady` | bool |
-`isBot` | bool |
-`human` | **Human**? | The human they currently control.
+`isBot` | bool | 💾
+`human` | **Human**? | 💾 The human they currently control.
 `connection` | **Connection**? | Their network connection.
 ## Methods
 Returns | Name | Arguments | Details
