@@ -101,8 +101,8 @@ Used to get an array of all players, including the bots.
 ## players.getNonBots
 - Returns table
 
-## players.getByIndex
-- **players.getByIndex**(int index), returns **Player**
+## players[]
+- **players**[int index], returns **Player**
 
 ## players.createBot
 - **players.createBot**(), returns **Player** or nil
@@ -113,8 +113,8 @@ Used to create an AI player, can fail if the player limit is somehow reached.
 ## humans.getAll
 - Returns table of **Human** objects
 
-## humans.getByIndex
-- **humans.getByIndex**(int index), returns **Human**
+## humans[]
+- **humans**[int index], returns **Human**
 
 ## humans.create
 - **humans.create**(**Vector** position, **RotMatrix** rotation, **Player** player), returns **Human** or nil
@@ -125,8 +125,8 @@ Creates a human in a family friendly way, can fail if the human limit is somehow
 ## itemTypes.getAll
 - Returns table of **ItemType** objects
 
-## itemTypes.getByIndex
-- **itemTypes.getByIndex**(int index), returns **ItemType**
+## itemTypes[]
+- **itemTypes**[int index], returns **ItemType**
 
 # 🌎 items
 ## items.getAll
@@ -135,8 +135,8 @@ Creates a human in a family friendly way, can fail if the human limit is somehow
 ## items.getCount
 - Returns int, how many items there are
 
-## items.getByIndex
-- **items.getByIndex**(int index), returns **Item**
+## items[]
+- **items**[int index], returns **Item**
 
 ## items.create
 - **items.create**(int type, **Vector** position, **RotMatrix** rotation), returns **Item** or nil
@@ -146,8 +146,8 @@ Creates a human in a family friendly way, can fail if the human limit is somehow
 ## vehicles.getAll
 - Returns table of **Vehicle** objects
 
-## vehicles.getByIndex
-- **vehicles.getByIndex**(int index), returns **Vehicle**
+## vehicles[]
+- **vehicles**[int index], returns **Vehicle**
 
 ## vehicles.create
 - **vehicles.create**(int type, **Vector** position, **RotMatrix** rotation, int color), returns **Vehicle** or nil
@@ -169,8 +169,8 @@ Adds cars to the traffic simulation.
 ## rigidBodies.getCount
 - Returns int, how many rigid bodies there are
 
-## rigidBodies.getByIndex
-- **rigidBodies.getByIndex**(int index), returns **RigidBody**
+## rigidBodies[]
+- **rigidBodies**[int index], returns **RigidBody**
 
 # 🌎 os
 Extension of the already existing `os` table.
