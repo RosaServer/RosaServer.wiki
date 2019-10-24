@@ -30,3 +30,26 @@ TYPE_WORLD | 4
 TYPE_TERMINATOR | 5
 TYPE_COOP | 6
 TYPE_VERSUS | 7
+
+# Sounds
+See [event.sound](../Global#eventsound) and the [EventSound](../Hooks) hook
+
+Decimal | Description
+--- | ---
+8 | Car engine
+10 | Tire drift
+11-18 | Ricochet
+19-20 | Car crash
+21-22 | Bullet hit body
+23-24 | Bullet hit metal
+25 | Glass break
+27 | Phone ring
+28-37 | Phone buttons (0-9)
+38 | Phone busy signal
+39 | Magazine load
+40 | Bullet shell bounce
+41 | Gear shift
+42 | Helicopter
+43-46 | Train (different variations)
+47 | Factory whistle
+48 | Explosion
