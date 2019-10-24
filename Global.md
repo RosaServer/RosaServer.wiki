@@ -88,6 +88,9 @@ Says something that only admins can see. More specifically, all players whose co
 ## accounts.getByPhone
 - **accounts.getByPhone**(int phoneID), returns **Account** or nil
 
+## accounts[]
+- **accounts**[int index], returns **Account**
+
 Used to find the account with a specific phoneID, if any.
 
 # 🌎 players
