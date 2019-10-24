@@ -15,7 +15,7 @@ Name | Type | Details
 `type` | int | Gamemode number.
 `loadedLevel` | string | 🔒 Name of the currently loaded map.
 `levelToLoad` | string | 
-`isLevelLoaded` | bool | If false during reset (more specifically see the `LevelCreate` hook), the city inside the folder specified in `levelToLoad` will be loaded.
+`isLevelLoaded` | bool | If false during game reset, the desired level can then be altered in the `LevelCreate` hook.
 `state` | int | Game state enum. Always networked.
 `time` | int | Time remaining in ticks (see TPS). Always networked.
 `sunTime` | int | Time of day in ticks, where noon is 2592000 (h\*m\*s\*TPS). Always networked.
