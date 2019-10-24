@@ -13,8 +13,9 @@ Name | Type | Details
 `name` | string | Name shown on the server list, max length of 31.
 `password` | string | Empty string for no password, otherwise people will need to type this to join.
 `type` | int | Gamemode number.
-`level` | string | Name of the loaded map.
-`isLevelLoaded` | bool | If false during reset (more specifically see the `LevelCreate` hook), the city inside the folder specified in `level` will be loaded.
+`loadedLevel` | string | 🔒 Name of the currently loaded map.
+`levelToLoad` | string | 
+`isLevelLoaded` | bool | If false during reset (more specifically see the `LevelCreate` hook), the city inside the folder specified in `levelToLoad` will be loaded.
 `state` | int | Game state enum. Always networked.
 `time` | int | Time remaining in ticks (see TPS). Always networked.
 `sunTime` | int | Time of day in ticks, where noon is 2592000 (h\*m\*s\*TPS). Always networked.
