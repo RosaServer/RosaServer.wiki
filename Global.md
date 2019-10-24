@@ -15,10 +15,41 @@ Calling this will completely recreate the Lua state at the start of the next log
 - **RotMatrix**(float x1, float y1, float z1, float x2, float y2, float z2, float x3, float y3, float z3), returns new **RotMatrix**
 
 # 🌎 http
-## http.post
-- **http.post**(string host, int port, string path, table headers, string body, string contentType)
+## http.get
+- **http.get**(string host, int port, string path, table headers, function(table? response) callback)
 
-Sends an HTTP POST request asynchronously.
+Sends an HTTP GET request asynchronously with a callback function.
+```lua
+http.get('www.google.com', 80, '/', {}, function (res)
+	if res then
+		print('Status', res.status)
+		print('Body', res.body)
+		for k, v in pairs(res.headers) do
+			print(k, v)
+		end
+	else
+		print('No response')
+	end
+end)
+```
+
+## http.post
+- **http.post**(string host, int port, string path, table headers, string body, string contentType, function(table? response) callback)
+
+Sends an HTTP POST request asynchronously with a callback function.
+```lua
+http.post('www.google.com', 80, '/', {}, '{"foo":"bar"}', 'application/json', function (res)
+	if res then
+		print('Status', res.status)
+		print('Body', res.body)
+		for k, v in pairs(res.headers) do
+			print(k, v)
+		end
+	else
+		print('No response')
+	end
+end)
+```
 
 # 🌎 event
 ## event.sound
