@@ -119,6 +119,7 @@ Name | Type | Details
 `human` | **Human**? | 💾 The human they currently control.
 `connection` | **Connection**? | 🔒 Their network connection.
 `account` | **Account** | Their account.
+`botDestination` | **Vector**? | The location this bot will walk towards.
 ## Methods
 Returns | Name | Arguments | Details
 --- | --- | --- | ---
