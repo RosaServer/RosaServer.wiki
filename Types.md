@@ -105,11 +105,10 @@ Name | Type | Details
 `hair` | int | 💾
 `eyeColor` | int | 💾
 `model` | int | 💾 0 = casual, 1 = suit.
-`head` | int
-`shirtColor` | int
+`head` | int | 💾
 `suitColor` | int | 💾
 `tieColor` | int | 💾 0 = no tie, 1 = the first color.
-`necklace` | int
+`necklace` | int | 💾
 `index` | int | 🔒 The index of the array in memory this is (0-255).
 `isActive` | bool | 💾 Whether or not this exists, only change if you know what you're doing.
 `name` | string | 💾 Nickname of this player.
