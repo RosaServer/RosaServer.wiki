@@ -14,10 +14,10 @@ Name | Type | Details
 `password` | string | Empty string for no password, otherwise people will need to type this to join.
 `type` | int | Gamemode number.
 `level` | string | Name of the loaded map.
-`isLevelLoaded` | bool |
-`state` | int | Game state enum.
-`time` | int | Time remaining in ticks (see TPS).
-`sunTime` | int | Time of day in ticks, where noon is 2592000 (h\*m\*s\*TPS).
+`isLevelLoaded` | bool | If false during reset (more specifically see the `LevelCreate` hook), the city inside the folder specified in `level` will be loaded.
+`state` | int | Game state enum. Always networked.
+`time` | int | Time remaining in ticks (see TPS). Always networked.
+`sunTime` | int | Time of day in ticks, where noon is 2592000 (h\*m\*s\*TPS). Always networked.
 `version` | string | 🔒 Game build, ex. "36a"
 `consoleTitle` | string | Text displayed on the title bar of the server window.
 ## Methods
@@ -94,7 +94,7 @@ Name | Type | Details
 --- | --- | ---
 `subRosaID` | int | *See Account.subRosaID*
 `phoneNumber` | int | *See Account.phoneNumber*
-`money` | int |
+`money` | int | Always networked.
 `team` | int | 💾
 `teamSwitchTimer` | int | Ticks remaining until they can switch teams again.
 `stocks` | int | The amount of shares they own in their company.
