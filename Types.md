@@ -3,9 +3,9 @@
 - Type? = this value can be nil.
 - Methods must always have themselves passed as the first argument, i.e. `server:reset()` and not `server.reset()`
 
-# Server
+## Server
 Represents the server; only one instance in the global variable `server`.
-## Members
+### Members
 Name | Type | Details
 --- | --- | ---
 `TPS` | int | 🔒 How many ticks are in 1 second according to in-game timers (60).
@@ -20,7 +20,7 @@ Name | Type | Details
 `sunTime` | int | Time of day in ticks, where noon is 2592000 (h\*m\*s\*TPS). Always networked.
 `version` | string | 🔒 Game build, ex. "36a"
 `consoleTitle` | string | Text displayed on the title bar of the server window.
-## Methods
+### Methods
 Returns | Name | Arguments | Details
 --- | --- | --- | ---
 | | `reset` | | Resets the game with reason `RESET_REASON_LUACALL`.
