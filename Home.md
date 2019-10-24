@@ -32,7 +32,7 @@ TYPE_COOP | 6
 TYPE_VERSUS | 7
 
 # Sounds
-See [event.sound](../Global#eventsound) and the [EventSound](../Hooks) hook
+See [event.sound](../Global#eventsound) and the [EventSound](../Hooks) hook.
 
 Decimal | Description
 --- | ---
