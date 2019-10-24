@@ -147,12 +147,12 @@ Name | Type | Details
 `rightArmHP` | int |
 `leftLegHP` | int |
 `rightLegHP` | int |
-`gender` | int | *See Player.gender*
-`head` | int | *See Player.head*
-`skinColor` | int |
-`hairColor` | int |
-`hair` | int |
-`eyeColor` | int |
+`gender` | int | *See Player.gender*, not networked
+`head` | int | *See Player.head*, not networked
+`skinColor` | int | *See Player.skinColor*, not networked
+`hairColor` | int | *See Player.hairColor*, not networked
+`hair` | int | *See Player.hair*, not networked
+`eyeColor` | int | *See Player.eyeColor*, not networked
 `index` | int | 🔒 The index of the array in memory this is (0-255).
 `isActive` | bool | Whether or not this exists, only change if you know what you're doing.
 `isAlive` | bool |
