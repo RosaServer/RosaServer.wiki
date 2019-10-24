@@ -231,7 +231,7 @@ Name | Type | Details
 `type` | int | 💾
 `controllableState` | int | 0 = cannot be controlled, 1 = car, 2 = helicopter.
 `health` | int | 0-100
-`color` | int | 💾
+`color` | int | 💾 0 = black, 1 = red, 2 = blue, 3 = silver, 4 = white, 5 = gold.
 `pos` | **Vector** |
 `vel` | **Vector** | Velocity.
 `rot` | **RotMatrix** | Rotation.
