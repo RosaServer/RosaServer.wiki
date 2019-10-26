@@ -4,17 +4,17 @@ The lua state has access to every standard 5.1 library, including [LuaJIT's ffi 
 
 # Global Functions
 
-## 🌎 flagStateForReset
+## 🌎flagStateForReset
 Calling this will completely recreate the Lua state at the start of the next logic tick, and call lua/main.lua again.
 
-## 🌎 Vector
+## 🌎Vector
 - **Vector**(), returns new **Vector**
 - **Vector**(float x, float y, float z), returns new **Vector**
 
-## 🌎 RotMatrix
+## 🌎RotMatrix
 - **RotMatrix**(float x1, float y1, float z1, float x2, float y2, float z2, float x3, float y3, float z3), returns new **RotMatrix**
 
-# 🌎 http
+# 🌎http
 ## http.get
 - **http.get**(string host, int port, string path, table headers, function(table? response) callback)
 
@@ -51,7 +51,7 @@ http.post('www.google.com', 80, '/', {}, '{"foo":"bar"}', 'application/json', fu
 end)
 ```
 
-# 🌎 event
+# 🌎event
 ## event.sound
 - **event.sound**(int soundType, **Vector** pos, float volume, float pitch)
 - **event.sound**(int soundType, **Vector** pos)
@@ -66,7 +66,7 @@ hitType:
 - 2 = car hit
 - 3 = blood drip
 
-# 🌎 physics
+# 🌎physics
 ## physics.lineIntersectLevel
 - **physics.lineIntersectLevel**(**Vector** posA, **Vector** posB), returns table
 
@@ -95,7 +95,7 @@ Casts a ray on a single vehicle.
 ## physics.garbageCollectBullets
 Removes all bullets that have no time remaining.
 
-# 🌎 chat
+# 🌎chat
 ## chat.announce
 - **chat.announce**(string message)
 
@@ -109,7 +109,7 @@ Says something that only admins can see. More specifically, all players whose co
 ## chat.addRaw
 - **chat.addRaw**(int speakerType, string message, int speakerID, int volumeLevel)
 
-# 🌎 accounts
+# 🌎accounts
 ## accounts.getAll
 - Returns table of **Account** objects
 
@@ -124,7 +124,7 @@ Says something that only admins can see. More specifically, all players whose co
 
 Used to find the account with a specific phoneID, if any.
 
-# 🌎 players
+# 🌎players
 ## players.getAll
 - Returns table of **Player** objects
 
@@ -147,7 +147,7 @@ Used to get an array of all players, including the bots.
 
 Used to create an AI player, can fail if the player limit is somehow reached.
 
-# 🌎 humans
+# 🌎humans
 ## humans.getAll
 - Returns table of **Human** objects
 
@@ -162,7 +162,7 @@ Used to create an AI player, can fail if the player limit is somehow reached.
 
 Creates a human in a family friendly way, can fail if the human limit is somehow reached.
 
-# 🌎 itemTypes
+# 🌎itemTypes
 ## itemTypes.getAll
 - Returns table of **ItemType** objects
 
@@ -172,7 +172,7 @@ Creates a human in a family friendly way, can fail if the human limit is somehow
 ## itemTypes[]
 - **itemTypes**[int index], returns **ItemType**
 
-# 🌎 items
+# 🌎items
 ## items.getAll
 - Returns table of **Item** objects
 
@@ -186,7 +186,7 @@ Creates a human in a family friendly way, can fail if the human limit is somehow
 - **items.create**(int type, **Vector** position, **RotMatrix** rotation), returns **Item** or nil
 - **items.create**(int type, **Vector** position, **Vector** velocity, **RotMatrix** rotation), returns **Item** or nil
 
-# 🌎 vehicles
+# 🌎vehicles
 ## vehicles.getAll
 - Returns table of **Vehicle** objects
 
@@ -205,14 +205,14 @@ Creates a human in a family friendly way, can fail if the human limit is somehow
 
 Adds cars to the traffic simulation.
 
-# 🌎 bullets
+# 🌎bullets
 ## bullets.getAll
 - Returns table of **Bullet** objects
 
 ## bullets.getCount
 - Returns int, how many bullets there are
 
-# 🌎 rigidBodies
+# 🌎rigidBodies
 ## rigidBodies.getAll
 - Returns table of **RigidBody** objects
 
@@ -222,7 +222,7 @@ Adds cars to the traffic simulation.
 ## rigidBodies[]
 - **rigidBodies**[int index], returns **RigidBody**
 
-# 🌎 os
+# 🌎os
 Extension of the already existing `os` table.
 ## os.setClipboard
 - **os.setClipboard**(string content)
