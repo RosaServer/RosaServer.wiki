@@ -202,6 +202,7 @@ Represents an item in the world or someone's inventory.
 Name | Type | Details
 --- | --- | ---
 `type` | int | 💾
+`despawnTime` | int | Ticks remaining until removal.
 `parentSlot` | int | The slot this item occupies if it has a parent.
 `parentHuman` | **Human**? | The human this item is mounted to, if any.
 `parentItem` | **Item**? | The item this item is mounted to, if any.
