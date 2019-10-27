@@ -16,39 +16,19 @@ Calling this will completely recreate the Lua state at the start of the next log
 
 # 🌎http
 ## http.get
-- **http.get**(string host, int port, string path, table headers, function(table? response) callback)
+- **http.get**(string host, int port, string path, table headers, string identifier)
 
-Sends an HTTP GET request asynchronously with a callback function.
+Sends an HTTP GET request asynchronously.
 ```lua
-http.get('www.google.com', 80, '/', {}, function (res)
-	if res then
-		print('Status', res.status)
-		print('Body', res.body)
-		for k, v in pairs(res.headers) do
-			print(k, v)
-		end
-	else
-		print('No response')
-	end
-end)
+http.get('www.google.com', 80, '/', {}, 'myRequest')
 ```
 
 ## http.post
-- **http.post**(string host, int port, string path, table headers, string body, string contentType, function(table? response) callback)
+- **http.post**(string host, int port, string path, table headers, string body, string contentType, string identifier)
 
-Sends an HTTP POST request asynchronously with a callback function.
+Sends an HTTP POST request asynchronously.
 ```lua
-http.post('www.google.com', 80, '/', {}, '{"foo":"bar"}', 'application/json', function (res)
-	if res then
-		print('Status', res.status)
-		print('Body', res.body)
-		for k, v in pairs(res.headers) do
-			print(k, v)
-		end
-	else
-		print('No response')
-	end
-end)
+http.post('www.google.com', 80, '/', {}, '{"foo":"bar"}', 'application/json', 'myRequest')
 ```
 
 # 🌎event
