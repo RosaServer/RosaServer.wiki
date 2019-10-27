@@ -23,6 +23,13 @@ Sends an HTTP GET request asynchronously.
 http.get('www.google.com', 80, '/', {}, 'myRequest')
 ```
 
+The response is sent to the `HTTPResponse` hook. If the request timed out, the `response` table is nil.
+```lua
+response.status = int
+response.body = string
+response.headers = table
+```
+
 ## http.post
 - **http.post**(string host, int port, string path, table headers, string body, string contentType, string identifier)
 
