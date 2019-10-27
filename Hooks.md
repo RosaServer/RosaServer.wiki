@@ -3,7 +3,7 @@ For hooks to run, `hook.run` must be an implemented function. This function will
 # Types
 
 **Note:**
-- 🟠 = the default functionality behind the hook cannot be overridden with. Usually called after something happens rather than before.
+- 🟠 = the default functionality behind the hook cannot be overridden. Usually called after something happens rather than before.
 - Type? = this argument can be nil.
 
 Name | Arguments | Details
@@ -75,3 +75,4 @@ Name | Arguments | Details
 `PostSendPacket` | | 🟠
 `PhysicsBullets` | | Logic and physics for all bullets.
 `PostPhysicsBullets` | | 🟠
+`HTTPResponse` | string identifier, table? response | 🟠 See [http](./Global#http).
