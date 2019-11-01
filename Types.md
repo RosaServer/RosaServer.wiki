@@ -90,15 +90,16 @@ Returns | Name | Arguments | Details
 Represents a connected player, who may or may not be spawned in.
 ## Members
 - 💾 = To network changed value to clients, the `update` method needs to be called.
+- 💲 = To network changed value to clients, the `updateFinance` method needs to be called.
 
 Name | Type | Details
 --- | --- | ---
 `subRosaID` | int | *See Account.subRosaID*
 `phoneNumber` | int | *See Account.phoneNumber*
-`money` | int | Always networked.
+`money` | int | 💲
 `team` | int | 💾
 `teamSwitchTimer` | int | Ticks remaining until they can switch teams again.
-`stocks` | int | The amount of shares they own in their company.
+`stocks` | int | 💲 The amount of shares they own in their company.
 `menuTab` | int | What tab in the menu they're currently in.
 `gender` | int | 💾 0 = female, 1 = male.
 `skinColor` | int | 💾 Starts at 0.
@@ -164,6 +165,8 @@ Name | Type | Details
 `isBleeding` | bool |
 `player` | **Player**? | 🔒 The player controlling this human.
 `vehicle` | **Vehicle**? | The vehicle they're inside.
+`rightHandItem` | **Item**? | 🔒
+`leftHandItem` | **Item**? | 🔒
 ## Methods
 Returns | Name | Arguments | Details
 --- | --- | --- | ---
