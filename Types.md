@@ -1,7 +1,7 @@
 **Note:**
 - 🔒 = read-only value, trying to set this will throw an error.
 - Type? = this value can be nil.
-- Methods must always have themselves passed as the first argument, i.e. `server:reset()` and not `server.reset()`
+- Methods must always have themselves passed as the first argument, i.e. `player:update()` and not `player.update()`
 
 # Server
 Represents the server; only one instance in the global variable `server`.
