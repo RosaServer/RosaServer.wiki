@@ -230,7 +230,7 @@ Returns | Name | Arguments | Details
 # Vehicle
 Represents a car, train, or helicopter.
 ## Members
-- 💾 = To network changed value to clients, the `update` method needs to be called.
+- 💾 = To network changed value to clients, the `updateType` method needs to be called.
 
 Name | Type | Details
 --- | --- | ---
