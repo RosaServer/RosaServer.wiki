@@ -18,7 +18,7 @@ Name | Type | Details
 `isLevelLoaded` | bool |
 `state` | int | Game state enum. Always networked.
 `time` | int | Time remaining in ticks (see TPS). Always networked.
-`sunTime` | int | Time of day in ticks, where noon is 2592000 (h\*m\*s\*TPS). Always networked.
+`sunTime` | int | Time of day in ticks, where noon is 2592000 (12\*60\*60\*TPS). Always networked.
 `version` | string | 🔒 Game build, ex. "36a"
 `consoleTitle` | string | Text displayed on the title bar of the server window.
 ## Methods
