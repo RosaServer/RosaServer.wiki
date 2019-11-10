@@ -14,8 +14,8 @@ Name | Type | Details
 `password` | string | Empty string for no password, otherwise people will need to type this to join.
 `type` | int | Gamemode number.
 `loadedLevel` | string | 🔒 Name of the currently loaded map.
-`levelToLoad` | string | 
-`isLevelLoaded` | bool | If false during game reset, the desired level can then be altered in the `LevelCreate` hook.
+`levelToLoad` | string |
+`isLevelLoaded` | bool |
 `state` | int | Game state enum. Always networked.
 `time` | int | Time remaining in ticks (see TPS). Always networked.
 `sunTime` | int | Time of day in ticks, where noon is 2592000 (h\*m\*s\*TPS). Always networked.
