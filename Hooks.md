@@ -39,7 +39,6 @@ Name | Arguments | Details
 `PostEventUpdateVehicle` | **Vehicle** vehicle, int updateType, int partID, **Vector** pos, **Vector** normal | 🟠
 `EventUpdateDoor` | int team, bool isOpen
 `PostEventUpdateDoor` | int team, bool isOpen | 🟠
-`EventSound` | int type, **Vector** position, float volume, float pitch
 `PostEventSound` | int type, **Vector** position, float volume, float pitch | 🟠
 `EventBulletHit` | int hitType, **Vector** position, **Vector** normal
 `PostEventBulletHit` | int hitType, **Vector** position, **Vector** normal | 🟠
@@ -49,14 +48,8 @@ Name | Arguments | Details
 `PostPlayerAI` | **Player** bot | 🟠
 `InPacket` | | Receives all packets and responds to pings with server info.
 `PostInPacket` | | 🟠
-`PhysicsRigidBodies` | | Rigid body physics simulation.
-`PostPhysicsRigidBodies` | | 🟠
-`PhysicsVehicles` | | Vehicle specific physics.
-`PostPhysicsVehicles` | | 🟠
-`PhysicsItems` | | Item specific physics.
-`PostPhysicsItems` | | 🟠
-`PhysicsHumans` | | Human specific physics.
-`PostPhysicsHumans` | | 🟠
+`Physics` | | Simulates all the physics stuff.
+`PostPhysics` | | 🟠
 `Logic` | | Called every tick, handles logic. Gamemode logic functions will not run if overridden.
 `PostLogic` | | 🟠
 `LogicRace` |
