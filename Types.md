@@ -20,11 +20,11 @@ Name | Type | Details
 `time` | int | Time remaining in ticks (see TPS). Always networked.
 `sunTime` | int | Time of day in ticks, where noon is 2592000 (12\*60\*60\*TPS). Always networked.
 `version` | string | 🔒 Game build, ex. "36a"
-`consoleTitle` | string | Text displayed on the title bar of the server window.
 ## Methods
 Returns | Name | Arguments | Details
 --- | --- | --- | ---
 | | `reset` | | Resets the game with reason `RESET_REASON_LUACALL`.
+| | `setConsoleTitle` | string title | Sets the title displayed on the terminal the server is running on.
 
 # Connection
 Represents an active client network connection.
@@ -127,6 +127,7 @@ Returns | Name | Arguments | Details
 | | `update` | | Fires a network event containing basic info.
 | | `updateFinance` | | Fires a network event containing financial info.
 | | `remove` | | Safely removes self and fires a network event.
+| | `sendMessage` | string message | Creates a red chat message only this player receives.
 
 # Human
 Represents a human, including dead bodies.
