@@ -187,9 +187,6 @@ Creates a human in a family friendly way, can fail if the human limit is somehow
 - **vehicles.create**(int type, **Vector** position, **RotMatrix** rotation, int color), returns **Vehicle** or nil
 - **vehicles.create**(int type, **Vector** position, **Vector** velocity, **RotMatrix** rotation, int color), returns **Vehicle** or nil
 
-## vehicles.createTraffic
-- **vehicles.createTraffic**(int count)
-
 Adds cars to the traffic simulation.
 
 # 🌎bullets
