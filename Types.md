@@ -136,6 +136,7 @@ Name | Type | Details
 --- | --- | ---
 `vehicleSeat` | int | Seat index of the vehicle they're in.
 `despawnTime` | int | Ticks remaining until removal if dead.
+`movementState` | int | 0 = normal, 1 = in midair, 2 = sliding, rest unknown.
 `damage` | int | Level of screen blackness, 0-60.
 `viewYaw` | float | Radians.
 `viewPitch` | float | Radians.
