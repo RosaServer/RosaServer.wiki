@@ -9,7 +9,7 @@ Name | Decimal | Description
 RESET_REASON_BOOT | 0 | Called when the server first starts up.
 RESET_REASON_ENGINECALL | 1 | Called by the engine, usually when the round/day resets in default game modes.
 RESET_REASON_LUARESET | 2 | Called when the Lua state is manually reset.
-RESET_REASON_LUACALL | 3 | Called by `server.reset()`.
+RESET_REASON_LUACALL | 3 | Called by `server:reset()`.
 
 ## STATE
 Name | Decimal | Description
