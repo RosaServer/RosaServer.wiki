@@ -208,9 +208,6 @@ Adds cars to the traffic simulation.
 
 # 🌎os
 Extension of the already existing `os` table.
-## os.setClipboard
-- **os.setClipboard**(string content)
-
 ## os.listDirectory
 - **os.listDirectory**(string path), returns table
 
