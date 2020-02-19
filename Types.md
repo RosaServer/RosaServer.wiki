@@ -226,6 +226,7 @@ Returns | Name | Arguments | Details
 | | `update` | | Fires a network event containing basic info.
 | | `remove` | | Safely removes self and fires a network event.
 | bool | `mountItem` | **Item** childItem, int slot | Mounts another item onto this item, returns whether it was successful. Ex. a magazine to this gun.
+| bool | `unmount` | | Removes this item from any parent, back into the world. Returns whether it was successful.
 | | `speak` | string message, int volumeLevel | Makes this item say something, whether or not it is a phone. 0 = whisper, 1 = normal, 2 = yell.
 | | `explode` | | Explodes like a grenade, whether or not it is one. Does not alter the item.
 
