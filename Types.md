@@ -169,6 +169,8 @@ Name | Type | Details
 `vehicle` | **Vehicle**? | The vehicle they're inside.
 `rightHandItem` | **Item**? | 🔒
 `leftHandItem` | **Item**? | 🔒
+`rightHandGrab` | **Human**? | 🔒
+`leftHandGrab` | **Human**? | 🔒
 ## Methods
 Returns | Name | Arguments | Details
 --- | --- | --- | ---
