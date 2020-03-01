@@ -16,6 +16,8 @@ Name | Type | Details
 `loadedLevel` | string | 🔒 Name of the currently loaded map.
 `levelToLoad` | string |
 `isLevelLoaded` | bool |
+`gravity` | float |
+`defaultGravity` | float | 🔒
 `state` | int | Game state enum. Always networked.
 `time` | int | Time remaining in ticks (see TPS). Always networked.
 `sunTime` | int | Time of day in ticks, where noon is 2592000 (12\*60\*60\*TPS). Always networked.
@@ -47,6 +49,7 @@ Name | Type | Details
 `corporateRating` | int | 
 `criminalRating` | int | 
 `banTime` | int | Remaining ban time in minutes.
+`index` | int | 🔒 The index of the array in memory this is (0-255).
 `name` | string | 🔒 Last known player name.
 `steamID` | string | 🔒 SteamID64
 
@@ -99,6 +102,8 @@ Name | Type | Details
 `subRosaID` | int | *See Account.subRosaID*
 `phoneNumber` | int | *See Account.phoneNumber*
 `money` | int | 💲
+`corporateRating` | int |
+`criminalRating` | int |
 `team` | int | 💾
 `teamSwitchTimer` | int | Ticks remaining until they can switch teams again.
 `stocks` | int | 💲 The amount of shares they own in their company.
@@ -232,7 +237,7 @@ Returns | Name | Arguments | Details
 | bool | `mountItem` | **Item** childItem, int slot | Mounts another item onto this item, returns whether it was successful. Ex. a magazine to this gun.
 | bool | `unmount` | | Removes this item from any parent, back into the world. Returns whether it was successful.
 | | `speak` | string message, int volumeLevel | Makes this item say something, whether or not it is a phone. 0 = whisper, 1 = normal, 2 = yell.
-| | `explode` | | Explodes like a grenade, whether or not it is one. Does not alter the item.
+| | `explode` | | Explodes like a grenade, whether or not it is one. Does not alter or remove the item.
 
 # Vehicle
 Represents a car, train, or helicopter.
