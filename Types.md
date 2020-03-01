@@ -44,6 +44,8 @@ Name | Type | Details
 `subRosaID` | int | Unique account index given by the master server, shouldn't be used.
 `phoneNumber` | int | Unique public ID tied to the account, ex. 2560001
 `money` | int | 
+`corporateRating` | int | 
+`criminalRating` | int | 
 `banTime` | int | Remaining ban time in minutes.
 `name` | string | 🔒 Last known player name.
 `steamID` | string | 🔒 SteamID64
