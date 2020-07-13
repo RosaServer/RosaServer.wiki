@@ -8,6 +8,7 @@ Represents the server; only one instance in the global variable `server`.
 ## Members
 Name | Type | Details
 --- | --- | ---
+`class` | string | 🔒 "Server"
 `TPS` | int | 🔒 How many ticks are in 1 second according to in-game timers (60).
 `port` | int | 🔒
 `name` | string | Name shown on the server list, max length of 31.
@@ -33,6 +34,7 @@ Represents an active client network connection.
 ## Members
 Name | Type | Details
 --- | --- | ---
+`class` | string | 🔒 "Connection"
 `port` | int | 
 `timeoutTime` | int | How many ticks the connection hasn't responded, will be deleted after 30 seconds.
 `address` | string | 🔒 IPv4 address ("x.x.x.x")
@@ -43,6 +45,7 @@ Represents a persistent player account stored on the server.
 ## Members
 Name | Type | Details
 --- | --- | ---
+`class` | string | 🔒 "Account"
 `subRosaID` | int | Unique account index given by the master server, shouldn't be used.
 `phoneNumber` | int | Unique public ID tied to the account, ex. 2560001
 `money` | int | 
@@ -58,6 +61,7 @@ Represents a 3D point in the level.
 ## Members
 Name | Type | Details
 --- | --- | ---
+`class` | string | 🔒 "Vector"
 `x` | float |
 `y` | float |
 `z` | float |
@@ -76,6 +80,7 @@ Represents the rotation of an object as a 3x3 matrix.
 ## Members
 Name | Type | Details
 --- | --- | ---
+`class` | string | 🔒 "RotMatrix"
 `x1` | float |
 `y1` | float |
 `z1` | float |
@@ -99,6 +104,7 @@ Represents a connected player, who may or may not be spawned in.
 
 Name | Type | Details
 --- | --- | ---
+`class` | string | 🔒 "Player"
 `subRosaID` | int | *See Account.subRosaID*
 `phoneNumber` | int | *See Account.phoneNumber*
 `money` | int | 💲
@@ -141,9 +147,11 @@ Represents a human, including dead bodies.
 ## Members
 Name | Type | Details
 --- | --- | ---
+`class` | string | 🔒 "Human"
 `vehicleSeat` | int | Seat index of the vehicle they're in.
 `despawnTime` | int | Ticks remaining until removal if dead.
 `movementState` | int | 0 = normal, 1 = in midair, 2 = sliding, rest unknown.
+`zoomLevel` | int | 0 = run, 1 = walk, 2 = aim.
 `damage` | int | Level of screen blackness, 0-60.
 `viewYaw` | float | Radians.
 `viewPitch` | float | Radians.
@@ -198,12 +206,16 @@ Represents a kind of item that exists.
 ## Members
 Name | Type | Details
 --- | --- | ---
+`class` | string | 🔒 "ItemType"
 `price` | int | How much money is taken when bought. Not networked.
 `mass` | float | In kilograms, kind of.
 `fireRate` | int | How many ticks between two shots.
 `bulletType` | int |
 `bulletVelocity` | float |
 `bulletSpread` | float |
+`numHands` | int |
+`rightHandPos` | **Vector** |
+`leftHandPos` | **Vector** |
 `index` | int | 🔒 The index of the array in memory this is.
 `name` | string | Not networked.
 `isGun` | bool |
@@ -215,6 +227,7 @@ Represents an item in the world or someone's inventory.
 
 Name | Type | Details
 --- | --- | ---
+`class` | string | 🔒 "Item"
 `type` | int | 💾
 `despawnTime` | int | Ticks remaining until removal.
 `parentSlot` | int | The slot this item occupies if it has a parent.
@@ -224,7 +237,7 @@ Name | Type | Details
 `vel` | **Vector** | Velocity.
 `rot` | **RotMatrix** | Rotation.
 `bullets` | int | How many bullets are inside this item.
-`index` | int | 🔒 The index of the array in memory this is.
+`index` | int | 🔒 The index of the array in memory this is (0-1023).
 `isActive` | bool | Whether or not this exists, only change if you know what you're doing.
 `hasPhysics` | bool | Whether this item is currently physically simulated.
 `physicsSettled` | bool | Whether this item is settled by gravity.
@@ -247,6 +260,7 @@ Represents a car, train, or helicopter.
 
 Name | Type | Details
 --- | --- | ---
+`class` | string | 🔒 "Vehicle"
 `type` | int | 💾
 `controllableState` | int | 0 = cannot be controlled, 1 = car, 2 = helicopter.
 `health` | int | 0-100
@@ -258,7 +272,7 @@ Name | Type | Details
 `gearY` | float | Forward to back stick shift position, -1 to 1.
 `steerControl` | float | Left to right wheel position, -0.75 to 0.75.
 `gasControl` | float | Brakes to full gas, -1 to 1.
-`index` | int | 🔒 The index of the array in memory this is.
+`index` | int | 🔒 The index of the array in memory this is (0-511).
 `isActive` | bool | Whether or not this exists, only change if you know what you're doing.
 `lastDriver` | **Player**? | 🔒 The last person to drive the vehicle.
 `rigidBody` | **RigidBody** | The rigid body representing the vehicle's physics.
@@ -274,18 +288,20 @@ Represents a bullet currently flying through the air.
 ## Members
 Name | Type | Details
 --- | --- | ---
+`class` | string | 🔒 "Bullet"
 `type` | int |
 `time` | int | How many ticks this bullet has left until it despawns.
 `lastPos` | **Vector** | Where the bullet was last tick.
 `pos` | **Vector** |
 `vel` | **Vector** | Velocity.
-`player` | **Bullet**? | Who shot this bullet.
+`player` | **Player**? | Who shot this bullet.
 
 # Bone
 Represents a bone of a Human.
 ## Members
 Name | Type | Details
 --- | --- | ---
+`class` | string | 🔒 "Bone"
 `pos` | **Vector** |
 `pos2` | **Vector** |
 
@@ -294,11 +310,12 @@ Represents a rigid body currently in use by the physics engine.
 ## Members
 Name | Type | Details
 --- | --- | ---
+`class` | string | 🔒 "RigidBody"
 `type` | int | 0 = bone, 1 = car body, 2 = wheel, 3 = item.
 `mass` | float | In kilograms, kind of.
 `pos` | **Vector** |
 `vel` | **Vector** | Velocity.
 `rot` | **RotMatrix** | Rotation.
-`index` | int | 🔒 The index of the array in memory this is.
+`index` | int | 🔒 The index of the array in memory this is (0-8191).
 `isActive` | bool | Whether or not this exists, only change if you know what you're doing.
 `isSettled` | bool | Whether this rigid body is settled by gravity.
