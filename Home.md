@@ -53,3 +53,5 @@ Decimal | Description
 43-46 | Train (different variations)
 47 | Factory whistle
 48 | Explosion
+49 | Computer dialup
+50 | Computer drive
