@@ -238,6 +238,7 @@ Returns | Name | Arguments | Details
 | bool | `unmount` | | Removes this item from any parent, back into the world. Returns whether it was successful.
 | | `speak` | string message, int volumeLevel | Makes this item say something, whether or not it is a phone. 0 = whisper, 1 = normal, 2 = yell.
 | | `explode` | | Explodes like a grenade, whether or not it is one. Does not alter or remove the item.
+| | `setMemo` | string memo | Sets the text displayed on this item if it's a Memo or a Newspaper. Max 1024 characters.
 
 # Vehicle
 Represents a car, train, or helicopter.
