@@ -32,9 +32,9 @@ Name | Arguments | Details
 `EventUpdateItem` | **Item** item
 `PostEventUpdateItem` | **Item** item | 🟠
 `EventUpdatePlayer` | **Player** player
-`PostEventUpdatePlayer` | **Item** item | 🟠
+`PostEventUpdatePlayer` | **Player** player | 🟠
 `EventUpdatePlayerFinance` | **Player** player
-`PostEventUpdatePlayerFinance` | **Item** item | 🟠
+`PostEventUpdatePlayerFinance` | **Player** player | 🟠
 `EventUpdateVehicle` | **Vehicle** vehicle, int updateType, int partID, **Vector** pos, **Vector** normal
 `PostEventUpdateVehicle` | **Vehicle** vehicle, int updateType, int partID, **Vector** pos, **Vector** normal | 🟠
 `EventUpdateDoor` | int team, bool isOpen
