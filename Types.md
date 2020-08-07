@@ -153,6 +153,7 @@ Name | Type | Details
 `movementState` | int | 0 = normal, 1 = in midair, 2 = sliding, rest unknown.
 `zoomLevel` | int | 0 = run, 1 = walk, 2 = aim.
 `damage` | int | Level of screen blackness, 0-60.
+`pos` | **Vector** |
 `viewYaw` | float | Radians.
 `viewPitch` | float | Radians.
 `strafeInput` | float | Left to right movement input, -1 to 1.
@@ -190,8 +191,7 @@ Name | Type | Details
 Returns | Name | Arguments | Details
 --- | --- | --- | ---
 | | `remove` | | Safely removes self and fires a network event.
-| **Vector** | `getPos` | | Returns where they are.
-| | `setPos` | **Vector** pos | Safely teleports to this location.
+| | `teleport` | **Vector** pos | Safely teleports to this location.
 | | `speak` | string message, int volumeLevel | Makes them say something. 0 = whisper, 1 = normal, 2 = yell.
 | | `arm` | int weaponType, int magazineCount | Arms them with a gun and mags.
 | **Bone** | `getBone` | int index | Gets their bone at index 0-15.
@@ -237,6 +237,9 @@ Name | Type | Details
 `vel` | **Vector** | Velocity.
 `rot` | **RotMatrix** | Rotation.
 `bullets` | int | How many bullets are inside this item.
+`computerCurrentLine` | int |
+`computerTopLine` | int | Which line is at the top of the screen.
+`computerCursor` | int | The location of the cursor, -1 for no cursor.
 `index` | int | 🔒 The index of the array in memory this is (0-1023).
 `isActive` | bool | Whether or not this exists, only change if you know what you're doing.
 `hasPhysics` | bool | Whether this item is currently physically simulated.
@@ -251,7 +254,10 @@ Returns | Name | Arguments | Details
 | bool | `unmount` | | Removes this item from any parent, back into the world. Returns whether it was successful.
 | | `speak` | string message, int volumeLevel | Makes this item say something, whether or not it is a phone. 0 = whisper, 1 = normal, 2 = yell.
 | | `explode` | | Explodes like a grenade, whether or not it is one. Does not alter or remove the item.
-| | `setMemo` | string memo | Sets the text displayed on this item if it's a Memo or a Newspaper. Max 1024 characters.
+| | `setMemo` | string memo | Sets the text displayed on this item if it's a Memo or a Newspaper. Max 1023 characters.
+| | `computerTransmitLine` | int line | Updates the color and text of a line and networks it.
+| | `computerSetLine` | int line, string text | Sets the text displayed on a line. Max 63 characters.
+| | `computerSetColor` | int line, int column, int color | Sets the color of a character on screen, where 0xF0 is a white background and white text. Uses the 16 CGA colors.
 
 # Vehicle
 Represents a car, train, or helicopter.
