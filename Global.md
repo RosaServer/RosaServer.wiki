@@ -106,16 +106,16 @@ Says something that only admins can see. More specifically, all players whose co
 ## accounts.getByPhone
 - **accounts.getByPhone**(int phoneID), returns **Account** or nil
 
+Used to find the account with a specific phoneID, if any.
+
 ## accounts[]
 - **accounts**[int index], returns **Account**
-
-Used to find the account with a specific phoneID, if any.
 
 # 🌎players
 ## players.getAll
 - Returns table of **Player** objects
 
-Used to get an array of all players, including the bots.
+Used to get an array of all players, including bots.
 
 ## players.getCount
 - Returns int, how many players there are
@@ -186,8 +186,6 @@ Creates a human in a family friendly way, can fail if the human limit is somehow
 ## vehicles.create
 - **vehicles.create**(int type, **Vector** position, **RotMatrix** rotation, int color), returns **Vehicle** or nil
 - **vehicles.create**(int type, **Vector** position, **Vector** velocity, **RotMatrix** rotation, int color), returns **Vehicle** or nil
-
-Adds cars to the traffic simulation.
 
 # 🌎bullets
 ## bullets.getAll
