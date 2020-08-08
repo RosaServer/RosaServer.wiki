@@ -97,6 +97,9 @@ Says something that only admins can see. More specifically, all players whose co
 - **chat.addRaw**(int speakerType, string message, int speakerID, int volumeLevel)
 
 # 🌎accounts
+## accounts.save
+Saves the accounts to `server.srk`
+
 ## accounts.getAll
 - Returns table of **Account** objects
 
@@ -172,6 +175,9 @@ Creates a human in a family friendly way, can fail if the human limit is somehow
 ## items.create
 - **items.create**(int type, **Vector** position, **RotMatrix** rotation), returns **Item** or nil
 - **items.create**(int type, **Vector** position, **Vector** velocity, **RotMatrix** rotation), returns **Item** or nil
+
+## items.createRope
+- **items.createRope**(**Vector** position, **RotMatrix** rotation), returns **Item** or nil
 
 # 🌎vehicles
 ## vehicles.getAll
