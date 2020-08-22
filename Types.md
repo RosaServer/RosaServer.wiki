@@ -106,7 +106,7 @@ Name | Type | Details
 --- | --- | ---
 `class` | string | 🔒 "Player"
 `subRosaID` | int | *See Account.subRosaID*
-`phoneNumber` | int | *See Account.phoneNumber*
+`phoneNumber` | int | 💲 *See Account.phoneNumber*
 `money` | int | 💲
 `corporateRating` | int |
 `criminalRating` | int |
