@@ -79,6 +79,30 @@ table:
 
 Casts a ray on a single vehicle.
 
+## physics.lineIntersectTriangle
+- **physics.lineIntersectTriangle**(**Vector** outPos, **Vector** normal, **Vector** posA, **Vector** posB, **Vector** triA, **Vector** triB, **Vector** triC), returns float or nil
+
+```lua
+local pos = Vector()
+local fraction = physics.lineIntersectTriangle(
+	pos,
+	-- normal
+	Vector(0, 1, 0),
+	-- positions
+	Vector(0, 10, 0),
+	Vector(0, 0, 0),
+	-- vertices
+	Vector(-5, 5, -5),
+	Vector(5, 5, -5),
+	Vector(-5, 5, 5)
+)
+
+if fraction then
+	print(fraction, pos)
+	--> 0.5	Vector(0, 5, 0)
+end
+```
+
 ## physics.garbageCollectBullets
 Removes all bullets that have no time remaining.
 
