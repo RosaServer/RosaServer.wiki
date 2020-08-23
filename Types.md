@@ -74,6 +74,14 @@ Returns | Name | Arguments | Details
 | Vector | `clone` | | Creates a copy of self.
 | float | `dist` | **Vector** other | Distance between self and other.
 | float | `distSquare` | **Vector** other | Distance between self and other, squared. Much faster as it doesn't square-root the value.
+## Operators
+Operator | Details
+--- | ---
+**Vector** + **Vector** | Returns a new vector, the sum of two vectors.
+**Vector** - **Vector** | Returns a new vector, the difference of two vectors.
+**Vector** * number | Returns a new vector multiplied by a scalar value.
+**Vector** / number | Returns a new vector divided by a scalar value.
+-**Vector** | Returns a new vector with all parts negated.
 
 # RotMatrix
 Represents the rotation of an object as a 3x3 matrix.
