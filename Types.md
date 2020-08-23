@@ -331,6 +331,7 @@ Name | Type | Details
 Returns | Name | Arguments | Details
 --- | --- | --- | ---
 | **Bond**? | `bondTo` | **RigidBody** otherBody, **Vector** thisLocalPos, **Vector** otherLocalPos | Creates a bond between this rigid body and another one at specific local coordinates.
+| **Bond**? | `bondRotTo` | **RigidBody** otherBody | Links rotation between two bodies, doesn't seem to be very strong.
 | **Bond**? | `bondToLevel` | **Vector** localPos, **Vector** globalPos | Creates a bond between this rigid body and a static point in space.
 
 # Bond
