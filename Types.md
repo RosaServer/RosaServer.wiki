@@ -342,6 +342,9 @@ Name | Type | Details
 `class` | string | 🔒 "Bond"
 `type` | int |
 `despawnTime` | int | How many ticks until removal, 65536 for never.
+`globalPos` | **Vector** |
+`localPos` | **Vector** |
+`otherLocalPos` | **Vector** |
 `index` | int | 🔒 The index of the array in memory this is (0-16383).
 `isActive` | bool | Whether or not this exists, only change if you know what you're doing.
 `body` | **RigidBody** | The bond's rigid body.
