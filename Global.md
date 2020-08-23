@@ -210,6 +210,16 @@ Creates a human in a family friendly way, can fail if the human limit is somehow
 ## rigidBodies[]
 - **rigidBodies**[int index], returns **RigidBody**
 
+# 🌎bonds
+## bonds.getAll
+- Returns table of **Bond** objects
+
+## bonds.getCount
+- Returns int, how many bonds there are
+
+## bonds[]
+- **bonds**[int index], returns **Bond**
+
 # 🌎os
 Extension of the already existing `os` table.
 ## os.listDirectory
