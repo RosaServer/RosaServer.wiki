@@ -227,6 +227,7 @@ Name | Type | Details
 `numHands` | int |
 `rightHandPos` | **Vector** |
 `leftHandPos` | **Vector** |
+`boundsCenter` | **Vector** |
 `index` | int | 🔒 The index of the array in memory this is.
 `name` | string | Not networked.
 `isGun` | bool |
@@ -255,6 +256,7 @@ Name | Type | Details
 `isActive` | bool | Whether or not this exists, only change if you know what you're doing.
 `hasPhysics` | bool | Whether this item is currently physically simulated.
 `physicsSettled` | bool | Whether this item is settled by gravity.
+`physicsSettledTimer` | int | How many ticks the item has been settling. Once it's reached 60, it will be settled.
 `rigidBody` | **RigidBody** | The rigid body representing the item's physics.
 ## Methods
 Returns | Name | Arguments | Details
