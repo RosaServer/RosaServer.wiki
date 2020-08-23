@@ -148,6 +148,8 @@ Represents a human, including dead bodies.
 Name | Type | Details
 --- | --- | ---
 `class` | string | 🔒 "Human"
+`stamina` | int |
+`maxStamina` | int |
 `vehicleSeat` | int | Seat index of the vehicle they're in.
 `despawnTime` | int | Ticks remaining until removal if dead.
 `movementState` | int | 0 = normal, 1 = in midair, 2 = sliding, rest unknown.
@@ -325,3 +327,21 @@ Name | Type | Details
 `index` | int | 🔒 The index of the array in memory this is (0-8191).
 `isActive` | bool | Whether or not this exists, only change if you know what you're doing.
 `isSettled` | bool | Whether this rigid body is settled by gravity.
+## Methods
+Returns | Name | Arguments | Details
+--- | --- | --- | ---
+| **Bond**? | `bondTo` | **RigidBody** otherBody, **Vector** thisLocalPos, **Vector** otherLocalPos | Creates a bond between this rigid body and another one at specific local coordinates.
+| **Bond**? | `bondToLevel` | **Vector** localPos, **Vector** globalPos | Creates a bond between this rigid body and a static point in space.
+
+# Bond
+Represents a bond between one or two rigid bodies.
+## Members
+Name | Type | Details
+--- | --- | ---
+`class` | string | 🔒 "Bond"
+`type` | int |
+`despawnTime` | int | How many ticks until removal, 65536 for never.
+`index` | int | 🔒 The index of the array in memory this is (0-16383).
+`isActive` | bool | Whether or not this exists, only change if you know what you're doing.
+`body` | **RigidBody** | The bond's rigid body.
+`otherBody` | **RigidBody** | The bond's second body, if there is one.
