@@ -1,38 +1,32 @@
-# Enums
-These values should be used instead of decimal values for readability and safety around backwards compatibility.
+# Globals
+Documentation on all RosaServer globals is maintained here:
 
-## RESET_REASON
-See the [ResetGame](../Hooks) hook. Discerns why the game was reset.
+https://github.com/RosaServer/RosaServerCore/blob/master/.meta/template/globals.lua
 
-Name | Decimal | Description
---- | --- | ---
-RESET_REASON_BOOT | 0 | Called when the server first starts up.
-RESET_REASON_ENGINECALL | 1 | Called by the engine, usually when the round/day resets in default game modes.
-RESET_REASON_LUARESET | 2 | Called when the Lua state is manually reset.
-RESET_REASON_LUACALL | 3 | Called by `server:reset()`.
+The Lua state has access to every standard 5.1 library, and [LuaJIT's ffi and jit](http://luajit.org/extensions.html).
 
-## STATE
-Name | Decimal | Description
---- | --- | ---
-STATE_PREGAME | 1 | In round-based modes, the player list screen is shown in this state to those who aren't spawned in.
-STATE_GAME | 2 | Game is ongoing. In round-based modes, players not spawned in will spectate. World players can spawn as they please.
-STATE_RESTARTING | 3 | Used in round-based modes when the game is over and the player list is shown before reset.
+# Types
+Documentation on the members and methods of every type is maintained here:
 
-## TYPE
-See [server.type](../Types#members). Discerns which logic is used, and what UI players see.
+https://github.com/RosaServer/RosaServerCore/blob/master/.meta/template/types.lua
 
-Name | Decimal
+**Note:**
+- 🔒 = read-only value, trying to set this will throw an error.
+- Type? = this value can be nil.
+- Methods must always have themselves passed as the first argument, i.e. `player:update()` and not `player.update()`
+
+## Vector Operators
+Operator | Details
 --- | ---
-TYPE_DRIVING | 1
-TYPE_RACE | 2
-TYPE_ROUND | 3
-TYPE_WORLD | 4
-TYPE_TERMINATOR | 5
-TYPE_COOP | 6
-TYPE_VERSUS | 7
+**Vector** + **Vector** | Returns a new vector, the sum of two vectors.
+**Vector** - **Vector** | Returns a new vector, the difference of two vectors.
+**Vector** * number | Returns a new vector multiplied by a scalar value.
+**Vector** * **RotMatrix** | Returns a new vector rotated around a 3x3 rotation matrix.
+**Vector** / number | Returns a new vector divided by a scalar value.
+-**Vector** | Returns a new vector with all parts negated.
 
 # Sounds
-See [event.sound](../Global#eventsound) and the [EventSound](../Hooks) hook.
+See `event.sound` and the `EventSound` hook.
 
 Decimal | Description
 --- | ---
