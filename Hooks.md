@@ -8,64 +8,86 @@ For hooks to run, `hook.run` must be an implemented function. This function will
 
 Name | Arguments | Details
 --- | --- | ---
+`AccountTicketBegin` | int identifier, int ticket | Called when a player is joining and authenticating.
+`AccountTicketFound` | **Account**? account | Called after an authenticating player either succeeded or failed to authenticate.
+`AccountsSave` | | Called when `server.srk` is being saved.
+`CollideBodies` | **RigidBody** aBody, **RigidBody** bBody, **Vector** aLocalPos, **Vector** bLocalPos, **Vector** normal, float a, float b, float c, float d | Called when two rigid bodies are colliding. The meaning of the last 4 arguments is unknown.
+`ConsoleAutocomplete` | `{ response = string }` data | 🟠 Called when the tab key is pressed in the terminal, for auto-complete. If `data.response` is changed, the console's current buffer will be changed to that string.
+`ConsoleInput` | string input | 🟠 Called after enter is pressed in the terminal.
+`EventBulletHit` | int hitType, **Vector** position, **Vector** normal
+`EventMessage` | int speakerType, string message, int speakerID, int volumeLevel
+`EventUpdateDoor` | int team, bool isOpen
+`EventUpdateItem` | **Item** item
+`EventUpdatePlayerFinance` | **Player** player
+`EventUpdatePlayer` | **Player** player
+`EventUpdateVehicle` | **Vehicle** vehicle, int updateType, int partID, **Vector** pos, **Vector** normal
+`GrenadeExplode` | **Item** grenade
+`HumanCollisionVehicle` | **Human** human, **Vehicle** vehicle | Called when a human is currently colliding with a vehicle.
+`HumanCreate` | **Vector** position, **RotMatrix** rotation, **Player** player
+`HumanDamage` | **Human** human, int bone, int damage | Called when a human is being damaged.
+`HumanDelete` | **Human** human
+`HumanGrabbing` | **Human** human | Called when a human's grabbing logic is being processed.
+`InPacket` | | Called when incoming packets are handled and server list pings are responded to.
+`InterruptSignal` | | 🟠 Called when Ctrl+C is pressed in the terminal, to clean up before exit.
+`ItemComputerInput` | **Item** computer, int character | Called when a key or key combo is being entered into a computer.
+`ItemCreate` | int type, **Vector** position, **RotMatrix** rotation
+`ItemLink` | **Item** item, **Item**? childItem, **Human**? parentHuman, int slot
 `LevelCreate` |
-`PostLevelCreate` | | 🟠
+`LineIntersectHuman` | **Human** human, **Vector** posA, **Vector** posB | Called when a line is intersecting with a human, typically a bullet.
+`LogicCoop` |
+`LogicRace` |
+`LogicRound` |
+`LogicTerminator` |
+`LogicVersus` |
+`LogicWorld` |
+`Logic` | | Called every tick, handles logic. Gamemode logic functions will not run if overridden.
+`PhysicsBullets` | | Logic and physics for all bullets.
+`Physics` | | Simulates all the physics stuff.
+`PlayerAI` | **Player** bot | Does AI logic on a bot every tick.
+`PlayerActions` | **Player** player | Called when a player's incoming actions are parsed.
 `PlayerChat` | **Player** player, string message
 `PlayerCreate` |
-`PostPlayerCreate` | **Player** player | 🟠 The player does not yet have a nickname, ID, etc. set at this point.
+`PlayerDeathTax` | **Player** player | Called when a player has died and their death tax is being taken.
 `PlayerDelete` | **Player** player
-`PostPlayerDelete` | **Player** player | 🟠
-`HumanCreate` | **Vector** position, **RotMatrix** rotation, **Player** player
-`PostHumanCreate` | **Human** human | 🟠
-`HumanDelete` | **Human** human
-`PostHumanDelete` | **Human** human | 🟠
-`ItemLink` | **Item** item, **Item**? childItem, **Human**? parentHuman, int slot
-`PostItemLink` | **Item** item, **Item**? childItem, **Human**? parentHuman, int slot, bool worked | 🟠
-`ItemCreate` | int type, **Vector** position, **RotMatrix** rotation
-`PostItemCreate` | **Item** item | 🟠
-`VehicleCreate` | int type, **Vector** position, **RotMatrix** rotation, int color
-`PostVehicleCreate` | **Vehicle** vehicle | 🟠
-`GrenadeExplode` | **Item** grenade
-`PostGrenadeExplode` | **Item** grenade | 🟠
-`EventMessage` | int speakerType, string message, int speakerID, int volumeLevel
-`PostEventMessage` | int speakerType, string message, int speakerID, int volumeLevel | 🟠
-`EventUpdateItem` | **Item** item
-`PostEventUpdateItem` | **Item** item | 🟠
-`EventUpdatePlayer` | **Player** player
-`PostEventUpdatePlayer` | **Player** player | 🟠
-`EventUpdatePlayerFinance` | **Player** player
-`PostEventUpdatePlayerFinance` | **Player** player | 🟠
-`EventUpdateVehicle` | **Vehicle** vehicle, int updateType, int partID, **Vector** pos, **Vector** normal
-`PostEventUpdateVehicle` | **Vehicle** vehicle, int updateType, int partID, **Vector** pos, **Vector** normal | 🟠
-`EventUpdateDoor` | int team, bool isOpen
-`PostEventUpdateDoor` | int team, bool isOpen | 🟠
-`PostEventSound` | int type, **Vector** position, float volume, float pitch | 🟠
-`EventBulletHit` | int hitType, **Vector** position, **Vector** normal
+`PostAccountTicket` | **Account**? account | 🟠 Called after authentication is complete.
+`PostAccountsSave` | | 🟠
 `PostEventBulletHit` | int hitType, **Vector** position, **Vector** normal | 🟠
-`ResetGame` | int reason
-`PostResetGame` | int reason | 🟠
-`PlayerAI` | **Player** bot | Does AI logic on a bot every tick.
-`PostPlayerAI` | **Player** bot | 🟠
-`InPacket` | | Receives all packets and responds to pings with server info.
+`PostEventMessage` | int speakerType, string message, int speakerID, int volumeLevel | 🟠
+`PostEventUpdateDoor` | int team, bool isOpen | 🟠
+`PostEventUpdateItem` | **Item** item | 🟠
+`PostEventUpdatePlayerFinance` | **Player** player | 🟠
+`PostEventUpdatePlayer` | **Player** player | 🟠
+`PostEventUpdateVehicle` | **Vehicle** vehicle, int updateType, int partID, **Vector** pos, **Vector** normal | 🟠
+`PostGrenadeExplode` | **Item** grenade | 🟠
+`PostHumanCollisionVehicle` | **Human** human, **Vehicle** vehicle | 🟠
+`PostHumanCreate` | **Human** human | 🟠
+`PostHumanDamage` | **Human** human, int bone, int damage | 🟠
+`PostHumanDelete` | **Human** human | 🟠
+`PostHumanGrabbing` | **Human** human | 🟠
 `PostInPacket` | | 🟠
-`Physics` | | Simulates all the physics stuff.
-`PostPhysics` | | 🟠
-`Logic` | | Called every tick, handles logic. Gamemode logic functions will not run if overridden.
-`PostLogic` | | 🟠
-`LogicRace` |
-`PostLogicRace` | | 🟠
-`LogicRound` |
-`PostLogicRound` | | 🟠
-`LogicWorld` |
-`PostLogicWorld` | | 🟠
-`LogicTerminator` |
-`PostLogicTerminator` | | 🟠
-`LogicCoop` |
+`PostItemComputerInput` | **Item** computer, int character | 🟠
+`PostItemCreate` | **Item** item | 🟠
+`PostItemLink` | **Item** item, **Item**? childItem, **Human**? parentHuman, int slot, bool worked | 🟠
+`PostLevelCreate` | | 🟠
 `PostLogicCoop` | | 🟠
-`LogicVersus` |
+`PostLogicRace` | | 🟠
+`PostLogicRound` | | 🟠
+`PostLogicTerminator` | | 🟠
 `PostLogicVersus` | | 🟠
-`SendPacket` | | Builds and sends packets to all connections.
-`PostSendPacket` | | 🟠
-`PhysicsBullets` | | Logic and physics for all bullets.
+`PostLogicWorld` | | 🟠
+`PostLogic` | | 🟠
 `PostPhysicsBullets` | | 🟠
-`HTTPResponse` | string identifier, table? response | 🟠 See [http](./Global#http).
+`PostPhysics` | | 🟠
+`PostPlayerAI` | **Player** bot | 🟠
+`PostPlayerActions` | **Player** player | 🟠
+`PostPlayerCreate` | **Player** player | 🟠 The player does not yet have a nickname, ID, etc. set at this point.
+`PostPlayerDeathTax` | **Player** player | 🟠
+`PostPlayerDelete` | **Player** player | 🟠
+`PostResetGame` | int reason | 🟠
+`PostSendConnectResponse` | string address, int port, `{ message = string }` data | 🟠
+`PostSendPacket` | | 🟠
+`PostVehicleCreate` | **Vehicle** vehicle | 🟠
+`ResetGame` | int reason
+`SendConnectResponse` | string address, int port, `{ message = string }` data | Called when a player's connection failure response is being sent. `data.message` can be changed to alter the message that is sent.
+`SendPacket` | | Builds and sends packets to all connections.
+`VehicleCreate` | int type, **Vector** position, **RotMatrix** rotation, int color
