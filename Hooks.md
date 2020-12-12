@@ -1,7 +1,5 @@
 For hooks to run, `hook.run` must be an implemented function. This function will be called with the hook name and any other arguments. If said function returns true, the default engine functionality behind it will be overridden, with a few exceptions below.
 
-# Hooks
-
 **Note:**
 - 🟠 = the default functionality behind the hook cannot be overridden. Usually called after something happens rather than before.
 - Type? = this argument can be nil.
