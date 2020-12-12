@@ -1,6 +1,6 @@
 For hooks to run, `hook.run` must be an implemented function. This function will be called with the hook name and any other arguments. If said function returns true, the default engine functionality behind it will be overridden, with a few exceptions below.
 
-# Types
+# Hooks
 
 **Note:**
 - 🟠 = the default functionality behind the hook cannot be overridden. Usually called after something happens rather than before.
@@ -16,7 +16,6 @@ Name | Arguments | Details
 `ConsoleInput` | string input | 🟠 Called after enter is pressed in the terminal.
 `EventBulletHit` | int hitType, **Vector** position, **Vector** normal
 `EventMessage` | int speakerType, string message, int speakerID, int volumeLevel
-`EventUpdateDoor` | int team, bool isOpen
 `EventUpdateItem` | **Item** item
 `EventUpdatePlayerFinance` | **Player** player
 `EventUpdatePlayer` | **Player** player
