@@ -9,9 +9,11 @@ Name | Arguments | Details
 `AccountTicketBegin` | int identifier, int ticket | Called when a player is joining and authenticating.
 `AccountTicketFound` | **Account**? account | Called after an authenticating player either succeeded or failed to authenticate.
 `AccountsSave` | | Called when `server.srk` is being saved.
+`BulletCreate` | int type, **Vector** position, **Vector** velocity, **Player** player
 `CollideBodies` | **RigidBody** aBody, **RigidBody** bBody, **Vector** aLocalPos, **Vector** bLocalPos, **Vector** normal, float a, float b, float c, float d | Called when two rigid bodies are colliding. The meaning of the last 4 arguments is unknown.
 `ConsoleAutoComplete` | `{ response = string }` data | 🟠 Called when the tab key is pressed in the terminal, for auto-complete. If `data.response` is changed, the console's current buffer will be changed to that string.
 `ConsoleInput` | string input | 🟠 Called after enter is pressed in the terminal.
+`EventBullet` | int type, **Vector** position, **Vector** velocity, **Item** item
 `EventBulletHit` | int hitType, **Vector** position, **Vector** normal
 `EventMessage` | int speakerType, string message, int speakerID, int volumeLevel
 `EventUpdateItem` | **Item** item
@@ -49,6 +51,8 @@ Name | Arguments | Details
 `PlayerDelete` | **Player** player
 `PostAccountTicket` | **Account**? account | 🟠 Called after authentication is complete.
 `PostAccountsSave` | | 🟠
+`PostBulletCreate` | **Bullet** bullet | 🟠
+`PostEventBullet` | int type, **Vector** position, **Vector** velocity, **Item** item | 🟠
 `PostEventBulletHit` | int hitType, **Vector** position, **Vector** normal | 🟠
 `PostEventMessage` | int speakerType, string message, int speakerID, int volumeLevel | 🟠
 `PostEventUpdateDoor` | int team, bool isOpen | 🟠
