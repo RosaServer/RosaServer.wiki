@@ -29,7 +29,7 @@ Name | Arguments | Details
 `InPacket` | | Called when incoming packets are handled and server list pings are responded to.
 `InterruptSignal` | | 🟠 Called when Ctrl+C is pressed in the terminal, to clean up before exit.
 `ItemComputerInput` | **Item** computer, int character | Called when a key or key combo is being entered into a computer.
-`ItemCreate` | int type, **Vector** position, **RotMatrix** rotation
+`ItemCreate` | **ItemType** type, **Vector** position, **RotMatrix** rotation
 `ItemDelete` | **Item** item
 `ItemLink` | **Item** item, **Item**? childItem, **Human**? parentHuman, int slot
 `LevelCreate` |
@@ -93,4 +93,4 @@ Name | Arguments | Details
 `ResetGame` | int reason
 `SendConnectResponse` | string address, int port, `{ message = string }` data | Called when a player's connection failure response is being sent. `data.message` can be changed to alter the message that is sent.
 `SendPacket` | | Builds and sends packets to all connections.
-`VehicleCreate` | int type, **Vector** position, **RotMatrix** rotation, int color
+`VehicleCreate` | **VehicleType** type, **Vector** position, **RotMatrix** rotation, int color
