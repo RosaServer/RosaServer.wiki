@@ -13,6 +13,7 @@ Name | Arguments | Details
 `CollideBodies` | **RigidBody** aBody, **RigidBody** bBody, **Vector** aLocalPos, **Vector** bLocalPos, **Vector** normal, float a, float b, float c, float d | Called when two rigid bodies are colliding. The meaning of the last 4 arguments is unknown.
 `ConsoleAutoComplete` | `{ response = string }` data | 🟠 Called when the tab key is pressed in the terminal, for auto-complete. If `data.response` is changed, the console's current buffer will be changed to that string.
 `ConsoleInput` | string input | 🟠 Called after enter is pressed in the terminal.
+`EconomyCarMarket` | | Called when car shops in world mode are updated.
 `EventBullet` | int type, **Vector** position, **Vector** velocity, **Item** item
 `EventBulletHit` | int hitType, **Vector** position, **Vector** normal
 `EventMessage` | int speakerType, string message, int speakerID, int volumeLevel
@@ -26,6 +27,7 @@ Name | Arguments | Details
 `HumanDamage` | **Human** human, int bone, int damage | Called when a human is being damaged.
 `HumanDelete` | **Human** human
 `HumanGrabbing` | **Human** human | Called when a human's grabbing logic is being processed.
+`HumanLimbInverseKinematics` | **Human** human, int trunkBoneID, int branchBoneID, **Vector** destination, **RotMatrix** destinationAxis, **Vector** _vecA, **HookFloat** _a, **HookFloat** rotation, **HookFloat** strength, **Vector** _vecB, **Vector** _vecC, **HookInteger** flags |
 `InPacket` | | Called when incoming packets are handled and server list pings are responded to.
 `InterruptSignal` | | 🟠 Called when Ctrl+C is pressed in the terminal, to clean up before exit.
 `ItemComputerInput` | **Item** computer, int character | Called when a key or key combo is being entered into a computer.
@@ -43,19 +45,21 @@ Name | Arguments | Details
 `Logic` | | Called every tick, handles logic. Gamemode logic functions will not run if overridden.
 `PhysicsBullets` | | Logic and physics for all bullets.
 `Physics` | | Simulates all the physics stuff.
+`PhysicsRigidBodies` | | Simulates physics for all rigid bodies.
 `PlayerAI` | **Player** bot | Does AI logic on a bot every tick.
 `PlayerActions` | **Player** player | Called when a player's incoming actions are parsed.
 `PlayerChat` | **Player** player, string message
 `PlayerCreate` |
 `PlayerDeathTax` | **Player** player | Called when a player has died and their death tax is being taken.
 `PlayerDelete` | **Player** player
+`PlayerGiveWantedLevel` | **Player** player, **Player** victim, **HookInteger** basePoints | Called when a player is given Wanted Level in world mode.
 `PostAccountTicket` | **Account**? account | 🟠 Called after authentication is complete.
 `PostAccountsSave` | | 🟠
 `PostBulletCreate` | **Bullet** bullet | 🟠
+`PostEconomyCarMarket` | | 🟠
 `PostEventBullet` | int type, **Vector** position, **Vector** velocity, **Item** item | 🟠
 `PostEventBulletHit` | int hitType, **Vector** position, **Vector** normal | 🟠
 `PostEventMessage` | int speakerType, string message, int speakerID, int volumeLevel | 🟠
-`PostEventUpdateDoor` | int team, bool isOpen | 🟠
 `PostEventUpdateItem` | **Item** item | 🟠
 `PostEventUpdatePlayerFinance` | **Player** player | 🟠
 `PostEventUpdatePlayer` | **Player** player | 🟠
@@ -81,11 +85,13 @@ Name | Arguments | Details
 `PostLogic` | | 🟠
 `PostPhysicsBullets` | | 🟠
 `PostPhysics` | | 🟠
+`PostPhysicsRigidBodies` | | 🟠
 `PostPlayerAI` | **Player** bot | 🟠
 `PostPlayerActions` | **Player** player | 🟠
 `PostPlayerCreate` | **Player** player | 🟠 The player does not yet have a nickname, ID, etc. set at this point.
 `PostPlayerDeathTax` | **Player** player | 🟠
 `PostPlayerDelete` | **Player** player | 🟠
+`PlayerGiveWantedLevel` | **Player** player, **Player** victim, int basePoints | 🟠
 `PostResetGame` | int reason | 🟠
 `PostSendConnectResponse` | string address, int port, `{ message = string }` data | 🟠
 `PostSendPacket` | | 🟠
