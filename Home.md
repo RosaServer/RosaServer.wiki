@@ -1,8 +1,7 @@
 # Globals
-Documentation on all RosaServer globals and types is maintained here:
+Documentation on all RosaServer globals is maintained here:
 
 https://github.com/RosaServer/RosaServerCore/blob/master/.meta/template/globals.lua
-https://github.com/RosaServer/RosaServerCore/blob/master/.meta/template/types.lua
 
 The Lua state has access to every standard 5.1 library, and [all extensions from moonjit](https://github.com/moonjit/moonjit/blob/master/doc/extensions.md).
 
