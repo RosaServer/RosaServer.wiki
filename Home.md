@@ -49,3 +49,8 @@ Decimal | Description
 48 | Explosion
 49 | Computer dialup
 50 | Computer drive
+71-76 | AK-47 fire
+77-82 | M-16 fire
+83-88 | MP5 fire
+89-94 | Uzi fire
+95-100 | 9mm fire
