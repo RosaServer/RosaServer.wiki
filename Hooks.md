@@ -26,7 +26,6 @@ Name | Arguments | Details
 `HumanCreate` | **Vector** position, **RotMatrix** rotation, **Player** player
 `HumanDamage` | **Human** human, int bone, int damage | Called when a human is being damaged.
 `HumanDelete` | **Human** human
-`HumanGrabbing` | **Human** human | Called when a human's grabbing logic is being processed.
 `HumanLimbInverseKinematics` | **Human** human, int trunkBoneID, int branchBoneID, **Vector** destination, **RotMatrix** destinationAxis, **Vector** _vecA, **HookFloat** _a, **HookFloat** rotation, **HookFloat** strength, **Vector** _vecB, **Vector** _vecC, **HookInteger** flags |
 `InPacket` | | Called when incoming packets are handled and server list pings are responded to.
 `InterruptSignal` | | 🟠 Called when Ctrl+C is pressed in the terminal, to clean up before exit.
@@ -34,7 +33,6 @@ Name | Arguments | Details
 `ItemCreate` | **ItemType** type, **Vector** position, **RotMatrix** rotation
 `ItemDelete` | **Item** item
 `ItemLink` | **Item** item, **Item**? childItem, **Human**? parentHuman, int slot
-`LevelCreate` |
 `LineIntersectHuman` | **Human** human, **Vector** posA, **Vector** posB | Called when a line is intersecting with a human, typically a bullet.
 `LogicCoop` |
 `LogicRace` |
@@ -69,7 +67,6 @@ Name | Arguments | Details
 `PostHumanCreate` | **Human** human | 🟠
 `PostHumanDamage` | **Human** human, int bone, int damage | 🟠
 `PostHumanDelete` | **Human** human | 🟠
-`PostHumanGrabbing` | **Human** human | 🟠
 `PostInPacket` | | 🟠
 `PostItemComputerInput` | **Item** computer, int character | 🟠
 `PostItemCreate` | **Item** item | 🟠
