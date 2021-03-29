@@ -88,7 +88,7 @@ Name | Arguments | Details
 `PostPlayerCreate` | **Player** player | 🟠 The player does not yet have a nickname, ID, etc. set at this point.
 `PostPlayerDeathTax` | **Player** player | 🟠
 `PostPlayerDelete` | **Player** player | 🟠
-`PlayerGiveWantedLevel` | **Player** player, **Player** victim, int basePoints | 🟠
+`PostPlayerGiveWantedLevel` | **Player** player, **Player** victim, int basePoints | 🟠
 `PostResetGame` | int reason | 🟠
 `PostSendConnectResponse` | string address, int port, `{ message = string }` data | 🟠
 `PostSendPacket` | | 🟠
