@@ -6,6 +6,7 @@ For hooks to run, `hook.run` must be an implemented function. This function will
 
 Name | Arguments | Details
 --- | --- | ---
+`AccountDeathTax` | **Account** account | Called when a disconnected account has died and their death tax is being taken.
 `AccountTicketBegin` | int identifier, int ticket | Called when a player is joining and authenticating.
 `AccountTicketFound` | **Account**? account | Called after an authenticating player either succeeded or failed to authenticate.
 `AccountsSave` | | Called when `server.srk` is being saved.
@@ -53,6 +54,7 @@ Name | Arguments | Details
 `PlayerDeathTax` | **Player** player | Called when a player has died and their death tax is being taken.
 `PlayerDelete` | **Player** player
 `PlayerGiveWantedLevel` | **Player** player, **Player** victim, **HookInteger** basePoints | Called when a player is given Wanted Level in world mode.
+`PostAccountDeathTax` | **Account** account | 🟠
 `PostAccountTicket` | **Account**? account | 🟠 Called after authentication is complete.
 `PostAccountsSave` | | 🟠
 `PostAreaCreateBlock` | int blockX, int blockY, int blockZ, int flags | 🟠
