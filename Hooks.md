@@ -9,6 +9,8 @@ Name | Arguments | Details
 `AccountTicketBegin` | int identifier, int ticket | Called when a player is joining and authenticating.
 `AccountTicketFound` | **Account**? account | Called after an authenticating player either succeeded or failed to authenticate.
 `AccountsSave` | | Called when `server.srk` is being saved.
+`AreaCreateBlock` | int blockX, int blockY, int blockZ, **HookUnsignedInteger** flags | Called when a block is created during level loading.
+`AreaDeleteBlock` | int blockX, int blockY, int blockZ | Called when a block is deleted during level loading.
 `BulletCreate` | int type, **Vector** position, **Vector** velocity, **Player** player
 `CollideBodies` | **RigidBody** aBody, **RigidBody** bBody, **Vector** aLocalPos, **Vector** bLocalPos, **Vector** normal, float a, float b, float c, float d | Called when two rigid bodies are colliding. The meaning of the last 4 arguments is unknown.
 `ConsoleAutoComplete` | `{ response = string }` data | 🟠 Called when the tab key is pressed in the terminal, for auto-complete. If `data.response` is changed, the console's current buffer will be changed to that string.
@@ -53,6 +55,8 @@ Name | Arguments | Details
 `PlayerGiveWantedLevel` | **Player** player, **Player** victim, **HookInteger** basePoints | Called when a player is given Wanted Level in world mode.
 `PostAccountTicket` | **Account**? account | 🟠 Called after authentication is complete.
 `PostAccountsSave` | | 🟠
+`PostAreaCreateBlock` | int blockX, int blockY, int blockZ, int flags | 🟠
+`PostAreaDeleteBlock` | int blockX, int blockY, int blockZ | 🟠
 `PostBulletCreate` | **Bullet** bullet | 🟠
 `PostEconomyCarMarket` | | 🟠
 `PostEventBullet` | int type, **Vector** position, **Vector** velocity, **Item** item | 🟠
