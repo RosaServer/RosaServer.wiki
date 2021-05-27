@@ -30,7 +30,6 @@ Name | Arguments | Details
 `HumanDamage` | **Human** human, int bone, int damage | Called when a human is being damaged.
 `HumanDelete` | **Human** human
 `HumanLimbInverseKinematics` | **Human** human, int trunkBoneID, int branchBoneID, **Vector** destination, **RotMatrix** destinationAxis, **Vector** _vecA, **HookFloat** _a, **HookFloat** rotation, **HookFloat** strength, **Vector** _vecB, **Vector** _vecC, **HookInteger** flags |
-`InPacket` | | Called when incoming packets are handled and server list pings are responded to.
 `InterruptSignal` | | 🟠 Called when Ctrl+C is pressed in the terminal, to clean up before exit.
 `ItemComputerInput` | **Item** computer, int character | Called when a key or key combo is being entered into a computer.
 `ItemCreate` | **ItemType** type, **Vector** position, **RotMatrix** rotation
@@ -73,7 +72,6 @@ Name | Arguments | Details
 `PostHumanCreate` | **Human** human | 🟠
 `PostHumanDamage` | **Human** human, int bone, int damage | 🟠
 `PostHumanDelete` | **Human** human | 🟠
-`PostInPacket` | | 🟠
 `PostItemComputerInput` | **Item** computer, int character | 🟠
 `PostItemCreate` | **Item** item | 🟠
 `PostItemDelete` | **Item** item | 🟠
@@ -97,9 +95,13 @@ Name | Arguments | Details
 `PostPlayerGiveWantedLevel` | **Player** player, **Player** victim, int basePoints | 🟠
 `PostResetGame` | int reason | 🟠
 `PostSendConnectResponse` | string address, int port, `{ message = string }` data | 🟠
-`PostSendPacket` | | 🟠
+`PostSendPacket` | string address, int port, int packetType, int packetSize | 🟠
+`PostServerReceive` | | 🟠
+`PostServerSend` | | 🟠
 `PostVehicleCreate` | **Vehicle** vehicle | 🟠
 `ResetGame` | int reason
 `SendConnectResponse` | string address, int port, `{ message = string }` data | Called when a player's connection failure response is being sent. `data.message` can be changed to alter the message that is sent.
-`SendPacket` | | Builds and sends packets to all connections.
+`SendPacket` | string address, int port, int packetType, int packetSize | Called when a packet is being sent over the network.
+`ServerReceive` | | Called when incoming packets are handled and server list pings are responded to.
+`ServerSend` | | Builds and sends packets to all connections.
 `VehicleCreate` | **VehicleType** type, **Vector** position, **RotMatrix** rotation, int color
