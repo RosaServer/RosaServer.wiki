@@ -13,6 +13,7 @@ Name | Arguments | Details
 `AreaCreateBlock` | int blockX, int blockY, int blockZ, **HookUnsignedInteger** flags | Called when a block is created during level loading.
 `AreaDeleteBlock` | int blockX, int blockY, int blockZ | Called when a block is deleted during level loading.
 `BulletCreate` | int type, **Vector** position, **Vector** velocity, **Player** player
+`CalculateEarShots` | **Connection** connection, **Player** player | Called when a connection's voice chat earshots are being calculated.
 `CollideBodies` | **RigidBody** aBody, **RigidBody** bBody, **Vector** aLocalPos, **Vector** bLocalPos, **Vector** normal, float a, float b, float c, float d | Called when two rigid bodies are colliding. The meaning of the last 4 arguments is unknown.
 `ConsoleAutoComplete` | `{ response = string }` data | 🟠 Called when the tab key is pressed in the terminal, for auto-complete. If `data.response` is changed, the console's current buffer will be changed to that string.
 `ConsoleInput` | string input | 🟠 Called after enter is pressed in the terminal.
@@ -59,6 +60,7 @@ Name | Arguments | Details
 `PostAreaCreateBlock` | int blockX, int blockY, int blockZ, int flags | 🟠
 `PostAreaDeleteBlock` | int blockX, int blockY, int blockZ | 🟠
 `PostBulletCreate` | **Bullet** bullet | 🟠
+`PostCalculateEarShots` | **Connection** connection, **Player** player | 🟠
 `PostEconomyCarMarket` | | 🟠
 `PostEventBullet` | int type, **Vector** position, **Vector** velocity, **Item** item | 🟠
 `PostEventBulletHit` | int hitType, **Vector** position, **Vector** normal | 🟠
