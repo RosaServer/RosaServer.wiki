@@ -13,6 +13,7 @@ Name | Arguments | Details
 `AreaCreateBlock` | int blockX, int blockY, int blockZ, **HookUnsignedInteger** flags | Called when a block is created during level loading.
 `AreaDeleteBlock` | int blockX, int blockY, int blockZ | Called when a block is deleted during level loading.
 `BulletCreate` | int type, **Vector** position, **Vector** velocity, **Player** player
+`BulletMayHit` | **Bullet** bullet | 🟠 When inside PhysicsBullets, further things will be caused by this bullet (bullet hits, human damage, etc).
 `CalculateEarShots` | **Connection** connection, **Player** player | Called when a connection's voice chat earshots are being calculated.
 `CollideBodies` | **RigidBody** aBody, **RigidBody** bBody, **Vector** aLocalPos, **Vector** bLocalPos, **Vector** normal, float a, float b, float c, float d | Called when two rigid bodies are colliding. The meaning of the last 4 arguments is unknown.
 `ConsoleAutoComplete` | `{ response = string }` data | 🟠 Called when the tab key is pressed in the terminal, for auto-complete. If `data.response` is changed, the console's current buffer will be changed to that string.
@@ -100,10 +101,16 @@ Name | Arguments | Details
 `PostSendPacket` | string address, int port, int packetType, int packetSize | 🟠
 `PostServerReceive` | | 🟠
 `PostServerSend` | | 🟠
+`PostTrafficCarAI` | | 🟠
+`PostTrafficCarDestination` | | 🟠
+`PostTrafficSimulation` | | 🟠
 `PostVehicleCreate` | **Vehicle** vehicle | 🟠
 `ResetGame` | int reason
 `SendConnectResponse` | string address, int port, `{ message = string }` data | Called when a player's connection failure response is being sent. `data.message` can be changed to alter the message that is sent.
 `SendPacket` | string address, int port, int packetType, int packetSize | Called when a packet is being sent over the network.
 `ServerReceive` | | Called when incoming packets are handled and server list pings are responded to.
 `ServerSend` | | Builds and sends packets to all connections.
+`TrafficCarAI` | **TrafficCar** trafficCar | Does AI logic on a traffic car every tick.
+`TrafficCarDestination` | **TrafficCar** trafficCar, **HookInteger** a, **HookInteger** b, **HookInteger** c, **HookInteger** d
+`TrafficSimulation` | | Simulates traffic.
 `VehicleCreate` | **VehicleType** type, **Vector** position, **RotMatrix** rotation, int color
