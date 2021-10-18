@@ -45,6 +45,7 @@ Name | Arguments | Details
 `LogicVersus` |
 `LogicWorld` |
 `Logic` | | Called every tick, handles logic. Gamemode logic functions will not run if overridden.
+`PacketBuilding` | **Connection** connection | 🟠 When inside ServerSend, this is now the current connection whose outbound packet is being generated.
 `PhysicsBullets` | | Logic and physics for all bullets.
 `Physics` | | Simulates all the physics stuff.
 `PhysicsRigidBodies` | | Simulates physics for all rigid bodies.
